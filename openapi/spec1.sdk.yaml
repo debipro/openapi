@@ -21618,6 +21618,13 @@ paths:
                             - 'null'
                             - object
                           example: null
+                        return_url:
+                          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                          type:
+                            - 'null'
+                            - string
+                          format: uri
+                          example: https://misitio.pro/gracias
                         recovery_link:
                           description: URL for customer to recover/retry the payment
                           type:
@@ -21959,6 +21966,19 @@ paths:
                   description: |
                     [Session ID](#tag/Sessions) that originated this payment.
                   type: string
+                return_url:
+                  description: |
+                    HTTPS URL where the customer is sent after an off-site payment step (for example Mercado Pago Wallet or a 3DS challenge), whatever the outcome: approved, pending, rejected, or left without paying. Debi appends `payment_id` and `status` to its query string and keeps any query or fragment you set.
+
+                    The `status` in the URL is a hint, not a confirmation: anyone can edit a URL. Confirm the outcome with [Retrieve a payment](#operation/PaymentsGetPayment) or the `payment.*` webhooks before fulfilling the order.
+
+                    Cannot be combined with `session_id`: a payment that belongs to a session returns the customer to the session's checkout, which then uses the session's `success_url`. Without `return_url` and without a session, the customer lands on Debi's `recovery_link` page.
+                  type:
+                    - 'null'
+                    - string
+                  format: uri
+                  example: https://misitio.pro/gracias
+                  maxLength: 2048
                 gateway_identifier:
                   description: Customer reference for bank statements.
                   type:
@@ -22714,6 +22734,13 @@ paths:
                           - 'null'
                           - object
                         example: null
+                      return_url:
+                        description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                        type:
+                          - 'null'
+                          - string
+                        format: uri
+                        example: https://misitio.pro/gracias
                       recovery_link:
                         description: URL for customer to recover/retry the payment
                         type:
@@ -23678,6 +23705,13 @@ paths:
                           - 'null'
                           - object
                         example: null
+                      return_url:
+                        description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                        type:
+                          - 'null'
+                          - string
+                        format: uri
+                        example: https://misitio.pro/gracias
                       recovery_link:
                         description: URL for customer to recover/retry the payment
                         type:
@@ -24676,6 +24710,13 @@ paths:
                           - 'null'
                           - object
                         example: null
+                      return_url:
+                        description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                        type:
+                          - 'null'
+                          - string
+                        format: uri
+                        example: https://misitio.pro/gracias
                       recovery_link:
                         description: URL for customer to recover/retry the payment
                         type:
@@ -25971,6 +26012,13 @@ paths:
                       - 'null'
                       - object
                     example: null
+                  return_url:
+                    description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                    type:
+                      - 'null'
+                      - string
+                    format: uri
+                    example: https://misitio.pro/gracias
                   recovery_link:
                     description: URL for customer to recover/retry the payment
                     type:
@@ -27513,6 +27561,13 @@ paths:
                             - 'null'
                             - object
                           example: null
+                        return_url:
+                          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                          type:
+                            - 'null'
+                            - string
+                          format: uri
+                          example: https://misitio.pro/gracias
                         recovery_link:
                           description: URL for customer to recover/retry the payment
                           type:
@@ -43406,6 +43461,13 @@ components:
             - 'null'
             - object
           example: null
+        return_url:
+          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+          type:
+            - 'null'
+            - string
+          format: uri
+          example: https://misitio.pro/gracias
         recovery_link:
           description: URL for customer to recover/retry the payment
           type:
@@ -47332,6 +47394,13 @@ components:
             - 'null'
             - object
           example: null
+        return_url:
+          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+          type:
+            - 'null'
+            - string
+          format: uri
+          example: https://misitio.pro/gracias
         recovery_link:
           description: URL for customer to recover/retry the payment
           type:

@@ -22957,6 +22957,15 @@
                             ],
                             "example": null
                           },
+                          "return_url": {
+                            "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "format": "uri",
+                            "example": "https://misitio.pro/gracias"
+                          },
                           "recovery_link": {
                             "description": "URL para que el cliente recupere/reintente el pago",
                             "type": [
@@ -23287,6 +23296,16 @@
                   "session_id": {
                     "description": "[Session ID](#tag/Sessions) that originated this payment.\n",
                     "type": "string"
+                  },
+                  "return_url": {
+                    "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi (por ejemplo Mercado Pago Wallet o un desafío 3DS), sea cual sea el resultado: aprobado, pendiente, rechazado o abandonado sin pagar. Debi agrega `payment_id` y `status` a la query y conserva la query o el fragmento que hayas puesto.\n\nEl `status` de la URL es una pista, no una confirmación: cualquiera puede editar una URL. Confirmá el resultado con [Obtener un pago](#operation/PaymentsGetPayment) o los webhooks `payment.*` antes de entregar el pedido.\n\nNo se puede combinar con `session_id`: un pago que pertenece a una sesión devuelve al cliente al checkout de la sesión, que después usa el `success_url` de la sesión. Sin `return_url` y sin sesión, el cliente termina en la página `recovery_link` de Debi.\n",
+                    "type": [
+                      "null",
+                      "string"
+                    ],
+                    "format": "uri",
+                    "example": "https://misitio.pro/gracias",
+                    "maxLength": 2048
                   },
                   "gateway_identifier": {
                     "description": "Customer reference for bank statements.",
@@ -24222,6 +24241,15 @@
                             "object"
                           ],
                           "example": null
+                        },
+                        "return_url": {
+                          "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "format": "uri",
+                          "example": "https://misitio.pro/gracias"
                         },
                         "recovery_link": {
                           "description": "URL para que el cliente recupere/reintente el pago",
@@ -25329,6 +25357,15 @@
                             "object"
                           ],
                           "example": null
+                        },
+                        "return_url": {
+                          "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "format": "uri",
+                          "example": "https://misitio.pro/gracias"
                         },
                         "recovery_link": {
                           "description": "URL para que el cliente recupere/reintente el pago",
@@ -26517,6 +26554,15 @@
                             "object"
                           ],
                           "example": null
+                        },
+                        "return_url": {
+                          "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "format": "uri",
+                          "example": "https://misitio.pro/gracias"
                         },
                         "recovery_link": {
                           "description": "URL para que el cliente recupere/reintente el pago",
@@ -27878,6 +27924,15 @@
                         "object"
                       ],
                       "example": null
+                    },
+                    "return_url": {
+                      "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+                      "type": [
+                        "null",
+                        "string"
+                      ],
+                      "format": "uri",
+                      "example": "https://misitio.pro/gracias"
                     },
                     "recovery_link": {
                       "description": "URL para que el cliente recupere/reintente el pago",
@@ -29545,6 +29600,15 @@
                               "object"
                             ],
                             "example": null
+                          },
+                          "return_url": {
+                            "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "format": "uri",
+                            "example": "https://misitio.pro/gracias"
                           },
                           "recovery_link": {
                             "description": "URL para que el cliente recupere/reintente el pago",
@@ -48066,6 +48130,15 @@
             ],
             "example": null
           },
+          "return_url": {
+            "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uri",
+            "example": "https://misitio.pro/gracias"
+          },
           "recovery_link": {
             "description": "URL para que el cliente recupere/reintente el pago",
             "type": [
@@ -53089,6 +53162,15 @@
               "object"
             ],
             "example": null
+          },
+          "return_url": {
+            "description": "URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).",
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uri",
+            "example": "https://misitio.pro/gracias"
           },
           "recovery_link": {
             "description": "URL para que el cliente recupere/reintente el pago",
