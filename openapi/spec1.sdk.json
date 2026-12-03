@@ -22966,14 +22966,21 @@
                             "format": "uri",
                             "example": "https://misitio.pro/gracias"
                           },
+                          "hosted_payment_url": {
+                            "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+                            "type": "string",
+                            "format": "uri",
+                            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+                          },
                           "recovery_link": {
-                            "description": "URL for customer to recover/retry the payment",
+                            "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
                             "type": [
                               "null",
                               "string"
                             ],
                             "format": "uri",
-                            "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+                            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+                            "deprecated": true
                           },
                           "logs": {
                             "description": "Payment processing logs",
@@ -23298,7 +23305,7 @@
                     "type": "string"
                   },
                   "return_url": {
-                    "description": "HTTPS URL where the customer is sent after an off-site payment step (for example Mercado Pago Wallet or a 3DS challenge), whatever the outcome: approved, pending, rejected, or left without paying. Debi appends `payment_id` and `status` to its query string and keeps any query or fragment you set.\n\nThe `status` in the URL is a hint, not a confirmation: anyone can edit a URL. Confirm the outcome with [Retrieve a payment](#operation/PaymentsGetPayment) or the `payment.*` webhooks before fulfilling the order.\n\nCannot be combined with `session_id`: a payment that belongs to a session returns the customer to the session's checkout, which then uses the session's `success_url`. Without `return_url` and without a session, the customer lands on Debi's `recovery_link` page.\n",
+                    "description": "HTTPS URL where the customer is sent after an off-site payment step (for example Mercado Pago Wallet or a 3DS challenge), whatever the outcome: approved, pending, rejected, or left without paying. Debi appends `payment_id` and `status` to its query string and keeps any query or fragment you set.\n\nThe `status` in the URL is a hint, not a confirmation: anyone can edit a URL. Confirm the outcome with [Retrieve a payment](#operation/PaymentsGetPayment) or the `payment.*` webhooks before fulfilling the order.\n\nCannot be combined with `session_id`: a payment that belongs to a session returns the customer to the session's checkout, which then uses the session's `success_url`. Without `return_url` and without a session, the customer lands on the payment's `hosted_payment_url`.\n",
                     "type": [
                       "null",
                       "string"
@@ -24251,14 +24258,21 @@
                           "format": "uri",
                           "example": "https://misitio.pro/gracias"
                         },
+                        "hosted_payment_url": {
+                          "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+                          "type": "string",
+                          "format": "uri",
+                          "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+                        },
                         "recovery_link": {
-                          "description": "URL for customer to recover/retry the payment",
+                          "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
                           "type": [
                             "null",
                             "string"
                           ],
                           "format": "uri",
-                          "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+                          "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+                          "deprecated": true
                         },
                         "logs": {
                           "description": "Payment processing logs",
@@ -25367,14 +25381,21 @@
                           "format": "uri",
                           "example": "https://misitio.pro/gracias"
                         },
+                        "hosted_payment_url": {
+                          "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+                          "type": "string",
+                          "format": "uri",
+                          "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+                        },
                         "recovery_link": {
-                          "description": "URL for customer to recover/retry the payment",
+                          "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
                           "type": [
                             "null",
                             "string"
                           ],
                           "format": "uri",
-                          "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+                          "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+                          "deprecated": true
                         },
                         "logs": {
                           "description": "Payment processing logs",
@@ -26564,14 +26585,21 @@
                           "format": "uri",
                           "example": "https://misitio.pro/gracias"
                         },
+                        "hosted_payment_url": {
+                          "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+                          "type": "string",
+                          "format": "uri",
+                          "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+                        },
                         "recovery_link": {
-                          "description": "URL for customer to recover/retry the payment",
+                          "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
                           "type": [
                             "null",
                             "string"
                           ],
                           "format": "uri",
-                          "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+                          "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+                          "deprecated": true
                         },
                         "logs": {
                           "description": "Payment processing logs",
@@ -27934,14 +27962,21 @@
                       "format": "uri",
                       "example": "https://misitio.pro/gracias"
                     },
+                    "hosted_payment_url": {
+                      "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+                      "type": "string",
+                      "format": "uri",
+                      "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+                    },
                     "recovery_link": {
-                      "description": "URL for customer to recover/retry the payment",
+                      "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
                       "type": [
                         "null",
                         "string"
                       ],
                       "format": "uri",
-                      "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+                      "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+                      "deprecated": true
                     },
                     "logs": {
                       "description": "Payment processing logs",
@@ -29610,14 +29645,21 @@
                             "format": "uri",
                             "example": "https://misitio.pro/gracias"
                           },
+                          "hosted_payment_url": {
+                            "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+                            "type": "string",
+                            "format": "uri",
+                            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+                          },
                           "recovery_link": {
-                            "description": "URL for customer to recover/retry the payment",
+                            "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
                             "type": [
                               "null",
                               "string"
                             ],
                             "format": "uri",
-                            "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+                            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+                            "deprecated": true
                           },
                           "logs": {
                             "description": "Payment processing logs",
@@ -48139,14 +48181,21 @@
             "format": "uri",
             "example": "https://misitio.pro/gracias"
           },
+          "hosted_payment_url": {
+            "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+            "type": "string",
+            "format": "uri",
+            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+          },
           "recovery_link": {
-            "description": "URL for customer to recover/retry the payment",
+            "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
             "type": [
               "null",
               "string"
             ],
             "format": "uri",
-            "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+            "deprecated": true
           },
           "logs": {
             "description": "Payment processing logs",
@@ -53172,14 +53221,21 @@
             "format": "uri",
             "example": "https://misitio.pro/gracias"
           },
+          "hosted_payment_url": {
+            "description": "Signed URL of the payment's hosted page, always present. The page shows whatever the payment needs from the customer, such as finishing an off-site step, retrying a rejected payment or showing the receipt of an approved one. Each visit opens a checkout that expires after 24 hours; the URL itself does not expire.",
+            "type": "string",
+            "format": "uri",
+            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=..."
+          },
           "recovery_link": {
-            "description": "URL for customer to recover/retry the payment",
+            "description": "Deprecated. Use `hosted_payment_url`, which has the same value. This field will be removed from API responses on February 1, 2027.",
             "type": [
               "null",
               "string"
             ],
             "format": "uri",
-            "example": "https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=..."
+            "example": "https://debi.test/pay/PYA8EJ1DkDnY?signature=...",
+            "deprecated": true
           },
           "logs": {
             "description": "Payment processing logs",

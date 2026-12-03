@@ -16645,13 +16645,19 @@ paths:
                             - string
                           format: uri
                           example: https://misitio.pro/gracias
+                        hosted_payment_url:
+                          description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+                          type: string
+                          format: uri
+                          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
                         recovery_link:
-                          description: URL para que el cliente recupere/reintente el pago
+                          description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
                           type:
                             - 'null'
                             - string
                           format: uri
-                          example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+                          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+                          deprecated: true
                         logs:
                           description: Registros de procesamiento del pago
                           type: array
@@ -16885,7 +16891,7 @@ paths:
 
                     El `status` de la URL es una pista, no una confirmación: cualquiera puede editar una URL. Confirmá el resultado con [Obtener un pago](#operation/PaymentsGetPayment) o los webhooks `payment.*` antes de entregar el pedido.
 
-                    No se puede combinar con `session_id`: un pago que pertenece a una sesión devuelve al cliente al checkout de la sesión, que después usa el `success_url` de la sesión. Sin `return_url` y sin sesión, el cliente termina en la página `recovery_link` de Debi.
+                    No se puede combinar con `session_id`: un pago que pertenece a una sesión devuelve al cliente al checkout de la sesión, que después usa el `success_url` de la sesión. Sin `return_url` y sin sesión, el cliente termina en la página del pago, `hosted_payment_url`.
                   type:
                     - 'null'
                     - string
@@ -17662,13 +17668,19 @@ paths:
                           - string
                         format: uri
                         example: https://misitio.pro/gracias
+                      hosted_payment_url:
+                        description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+                        type: string
+                        format: uri
+                        example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
                       recovery_link:
-                        description: URL para que el cliente recupere/reintente el pago
+                        description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
                         type:
                           - 'null'
                           - string
                         format: uri
-                        example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+                        example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+                        deprecated: true
                       logs:
                         description: Registros de procesamiento del pago
                         type: array
@@ -18540,13 +18552,19 @@ paths:
                           - string
                         format: uri
                         example: https://misitio.pro/gracias
+                      hosted_payment_url:
+                        description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+                        type: string
+                        format: uri
+                        example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
                       recovery_link:
-                        description: URL para que el cliente recupere/reintente el pago
+                        description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
                         type:
                           - 'null'
                           - string
                         format: uri
-                        example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+                        example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+                        deprecated: true
                       logs:
                         description: Registros de procesamiento del pago
                         type: array
@@ -19480,13 +19498,19 @@ paths:
                           - string
                         format: uri
                         example: https://misitio.pro/gracias
+                      hosted_payment_url:
+                        description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+                        type: string
+                        format: uri
+                        example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
                       recovery_link:
-                        description: URL para que el cliente recupere/reintente el pago
+                        description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
                         type:
                           - 'null'
                           - string
                         format: uri
-                        example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+                        example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+                        deprecated: true
                       logs:
                         description: Registros de procesamiento del pago
                         type: array
@@ -20471,13 +20495,19 @@ paths:
                       - string
                     format: uri
                     example: https://misitio.pro/gracias
+                  hosted_payment_url:
+                    description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+                    type: string
+                    format: uri
+                    example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
                   recovery_link:
-                    description: URL para que el cliente recupere/reintente el pago
+                    description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
                     type:
                       - 'null'
                       - string
                     format: uri
-                    example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+                    example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+                    deprecated: true
                   logs:
                     description: Registros de procesamiento del pago
                     type: array
@@ -21718,13 +21748,19 @@ paths:
                             - string
                           format: uri
                           example: https://misitio.pro/gracias
+                        hosted_payment_url:
+                          description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+                          type: string
+                          format: uri
+                          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
                         recovery_link:
-                          description: URL para que el cliente recupere/reintente el pago
+                          description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
                           type:
                             - 'null'
                             - string
                           format: uri
-                          example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+                          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+                          deprecated: true
                         logs:
                           description: Registros de procesamiento del pago
                           type: array
@@ -35933,13 +35969,19 @@ components:
             - string
           format: uri
           example: https://misitio.pro/gracias
+        hosted_payment_url:
+          description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+          type: string
+          format: uri
+          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
         recovery_link:
-          description: URL para que el cliente recupere/reintente el pago
+          description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
           type:
             - 'null'
             - string
           format: uri
-          example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+          deprecated: true
         logs:
           description: Registros de procesamiento del pago
           type: array
@@ -39922,13 +39964,19 @@ components:
             - string
           format: uri
           example: https://misitio.pro/gracias
+        hosted_payment_url:
+          description: URL firmada de la página del pago, siempre presente. La página muestra lo que el pago necesita del cliente, como terminar un paso fuera de Debi, reintentar un pago rechazado o ver el comprobante de uno aprobado. Cada visita abre un checkout que vence a las 24 horas; la URL en sí no vence.
+          type: string
+          format: uri
+          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
         recovery_link:
-          description: URL para que el cliente recupere/reintente el pago
+          description: Obsoleto. Usar `hosted_payment_url`, que tiene el mismo valor. Este campo se va a quitar de las respuestas de la API el 1 de febrero de 2027.
           type:
             - 'null'
             - string
           format: uri
-          example: https://debi.test/session_recovery/payment?id=PYA8EJ1DkDnY&signature=...
+          example: https://debi.test/pay/PYA8EJ1DkDnY?signature=...
+          deprecated: true
         logs:
           description: Registros de procesamiento del pago
           type: array
