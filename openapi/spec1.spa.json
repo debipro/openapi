@@ -4599,7 +4599,7 @@
                             ]
                           },
                           "type": {
-                            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                             "type": "string",
                             "example": "card",
                             "enum": [
@@ -4608,6 +4608,7 @@
                               "cbu",
                               "cvu",
                               "transfer",
+                              "mercadopago",
                               "virtualpos"
                             ]
                           },
@@ -4919,6 +4920,32 @@
                                 }
                               }
                             }
+                          },
+                          "mercadopago": {
+                            "description": "Nested payload for `type=mercadopago` payment methods.",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "providers": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "available": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "preferred": {
+                                    "type": [
+                                      "null",
+                                      "string"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "title": "Mercado Pago / Virtual POS token"
                           },
                           "virtualpos": {
                             "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -14245,7 +14272,7 @@
                                 ]
                               },
                               "type": {
-                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                                 "type": "string",
                                 "example": "card",
                                 "enum": [
@@ -14254,6 +14281,7 @@
                                   "cbu",
                                   "cvu",
                                   "transfer",
+                                  "mercadopago",
                                   "virtualpos"
                                 ]
                               },
@@ -14565,6 +14593,32 @@
                                     }
                                   }
                                 }
+                              },
+                              "mercadopago": {
+                                "description": "Nested payload for `type=mercadopago` payment methods.",
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "providers": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "available": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "preferred": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "title": "Mercado Pago / Virtual POS token"
                               },
                               "virtualpos": {
                                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -15200,7 +15254,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -15209,6 +15263,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -15520,6 +15575,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -16109,7 +16190,7 @@
                                 ]
                               },
                               "type": {
-                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                                 "type": "string",
                                 "example": "card",
                                 "enum": [
@@ -16118,6 +16199,7 @@
                                   "cbu",
                                   "cvu",
                                   "transfer",
+                                  "mercadopago",
                                   "virtualpos"
                                 ]
                               },
@@ -16429,6 +16511,32 @@
                                     }
                                   }
                                 }
+                              },
+                              "mercadopago": {
+                                "description": "Nested payload for `type=mercadopago` payment methods.",
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "providers": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "available": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "preferred": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "title": "Mercado Pago / Virtual POS token"
                               },
                               "virtualpos": {
                                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -16870,7 +16978,7 @@
                             ]
                           },
                           "type": {
-                            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                             "type": "string",
                             "example": "card",
                             "enum": [
@@ -16879,6 +16987,7 @@
                               "cbu",
                               "cvu",
                               "transfer",
+                              "mercadopago",
                               "virtualpos"
                             ]
                           },
@@ -17190,6 +17299,32 @@
                                 }
                               }
                             }
+                          },
+                          "mercadopago": {
+                            "description": "Nested payload for `type=mercadopago` payment methods.",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "providers": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "available": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "preferred": {
+                                    "type": [
+                                      "null",
+                                      "string"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "title": "Mercado Pago / Virtual POS token"
                           },
                           "virtualpos": {
                             "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -17821,7 +17956,7 @@
                           ]
                         },
                         "type": {
-                          "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                          "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                           "type": "string",
                           "example": "card",
                           "enum": [
@@ -17830,6 +17965,7 @@
                             "cbu",
                             "cvu",
                             "transfer",
+                            "mercadopago",
                             "virtualpos"
                           ]
                         },
@@ -18141,6 +18277,32 @@
                               }
                             }
                           }
+                        },
+                        "mercadopago": {
+                          "description": "Nested payload for `type=mercadopago` payment methods.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "providers": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "available": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "preferred": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "title": "Mercado Pago / Virtual POS token"
                         },
                         "virtualpos": {
                           "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -18668,7 +18830,7 @@
                           ]
                         },
                         "type": {
-                          "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                          "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                           "type": "string",
                           "example": "card",
                           "enum": [
@@ -18677,6 +18839,7 @@
                             "cbu",
                             "cvu",
                             "transfer",
+                            "mercadopago",
                             "virtualpos"
                           ]
                         },
@@ -18988,6 +19151,32 @@
                               }
                             }
                           }
+                        },
+                        "mercadopago": {
+                          "description": "Nested payload for `type=mercadopago` payment methods.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "providers": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "available": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "preferred": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "title": "Mercado Pago / Virtual POS token"
                         },
                         "virtualpos": {
                           "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -19344,7 +19533,7 @@
                             ]
                           },
                           "type": {
-                            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                             "type": "string",
                             "example": "card",
                             "enum": [
@@ -19353,6 +19542,7 @@
                               "cbu",
                               "cvu",
                               "transfer",
+                              "mercadopago",
                               "virtualpos"
                             ]
                           },
@@ -19664,6 +19854,32 @@
                                 }
                               }
                             }
+                          },
+                          "mercadopago": {
+                            "description": "Nested payload for `type=mercadopago` payment methods.",
+                            "type": "object",
+                            "additionalProperties": false,
+                            "properties": {
+                              "providers": {
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "available": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "preferred": {
+                                    "type": [
+                                      "null",
+                                      "string"
+                                    ]
+                                  }
+                                }
+                              }
+                            },
+                            "title": "Mercado Pago / Virtual POS token"
                           },
                           "virtualpos": {
                             "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -20837,7 +21053,7 @@
                                 ]
                               },
                               "type": {
-                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                                 "type": "string",
                                 "example": "card",
                                 "enum": [
@@ -20846,6 +21062,7 @@
                                   "cbu",
                                   "cvu",
                                   "transfer",
+                                  "mercadopago",
                                   "virtualpos"
                                 ]
                               },
@@ -21157,6 +21374,32 @@
                                     }
                                   }
                                 }
+                              },
+                              "mercadopago": {
+                                "description": "Nested payload for `type=mercadopago` payment methods.",
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "providers": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "available": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "preferred": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "title": "Mercado Pago / Virtual POS token"
                               },
                               "virtualpos": {
                                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -22098,7 +22341,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -22107,6 +22350,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -22418,6 +22662,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -23190,7 +23460,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -23199,6 +23469,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -23510,6 +23781,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -24363,7 +24660,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -24372,6 +24669,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -24683,6 +24981,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -25616,7 +25940,7 @@
                           ]
                         },
                         "type": {
-                          "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                          "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                           "type": "string",
                           "example": "card",
                           "enum": [
@@ -25625,6 +25949,7 @@
                             "cbu",
                             "cvu",
                             "transfer",
+                            "mercadopago",
                             "virtualpos"
                           ]
                         },
@@ -25936,6 +26261,32 @@
                               }
                             }
                           }
+                        },
+                        "mercadopago": {
+                          "description": "Nested payload for `type=mercadopago` payment methods.",
+                          "type": "object",
+                          "additionalProperties": false,
+                          "properties": {
+                            "providers": {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "available": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  }
+                                },
+                                "preferred": {
+                                  "type": [
+                                    "null",
+                                    "string"
+                                  ]
+                                }
+                              }
+                            }
+                          },
+                          "title": "Mercado Pago / Virtual POS token"
                         },
                         "virtualpos": {
                           "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -27190,7 +27541,7 @@
                                 ]
                               },
                               "type": {
-                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                                 "type": "string",
                                 "example": "card",
                                 "enum": [
@@ -27199,6 +27550,7 @@
                                   "cbu",
                                   "cvu",
                                   "transfer",
+                                  "mercadopago",
                                   "virtualpos"
                                 ]
                               },
@@ -27510,6 +27862,32 @@
                                     }
                                   }
                                 }
+                              },
+                              "mercadopago": {
+                                "description": "Nested payload for `type=mercadopago` payment methods.",
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "providers": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "available": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "preferred": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "title": "Mercado Pago / Virtual POS token"
                               },
                               "virtualpos": {
                                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -30461,7 +30839,7 @@
                                 ]
                               },
                               "type": {
-                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                                 "type": "string",
                                 "example": "card",
                                 "enum": [
@@ -30470,6 +30848,7 @@
                                   "cbu",
                                   "cvu",
                                   "transfer",
+                                  "mercadopago",
                                   "virtualpos"
                                 ]
                               },
@@ -30781,6 +31160,32 @@
                                     }
                                   }
                                 }
+                              },
+                              "mercadopago": {
+                                "description": "Nested payload for `type=mercadopago` payment methods.",
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "providers": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "available": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "preferred": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "title": "Mercado Pago / Virtual POS token"
                               },
                               "virtualpos": {
                                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -31548,7 +31953,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -31557,6 +31962,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -31868,6 +32274,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -32542,7 +32974,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -32551,6 +32983,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -32862,6 +33295,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -33640,7 +34099,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -33649,6 +34108,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -33960,6 +34420,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -34553,7 +35039,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -34562,6 +35048,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -34873,6 +35360,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -35465,7 +35978,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -35474,6 +35987,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -35785,6 +36299,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -36382,7 +36922,7 @@
                               ]
                             },
                             "type": {
-                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                              "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                               "type": "string",
                               "example": "card",
                               "enum": [
@@ -36391,6 +36931,7 @@
                                 "cbu",
                                 "cvu",
                                 "transfer",
+                                "mercadopago",
                                 "virtualpos"
                               ]
                             },
@@ -36702,6 +37243,32 @@
                                   }
                                 }
                               }
+                            },
+                            "mercadopago": {
+                              "description": "Nested payload for `type=mercadopago` payment methods.",
+                              "type": "object",
+                              "additionalProperties": false,
+                              "properties": {
+                                "providers": {
+                                  "type": "object",
+                                  "additionalProperties": false,
+                                  "properties": {
+                                    "available": {
+                                      "type": "array",
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    },
+                                    "preferred": {
+                                      "type": [
+                                        "null",
+                                        "string"
+                                      ]
+                                    }
+                                  }
+                                }
+                              },
+                              "title": "Mercado Pago / Virtual POS token"
                             },
                             "virtualpos": {
                               "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -37324,7 +37891,7 @@
                                 ]
                               },
                               "type": {
-                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                                 "type": "string",
                                 "example": "card",
                                 "enum": [
@@ -37333,6 +37900,7 @@
                                   "cbu",
                                   "cvu",
                                   "transfer",
+                                  "mercadopago",
                                   "virtualpos"
                                 ]
                               },
@@ -37644,6 +38212,32 @@
                                     }
                                   }
                                 }
+                              },
+                              "mercadopago": {
+                                "description": "Nested payload for `type=mercadopago` payment methods.",
+                                "type": "object",
+                                "additionalProperties": false,
+                                "properties": {
+                                  "providers": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "properties": {
+                                      "available": {
+                                        "type": "array",
+                                        "items": {
+                                          "type": "string"
+                                        }
+                                      },
+                                      "preferred": {
+                                        "type": [
+                                          "null",
+                                          "string"
+                                        ]
+                                      }
+                                    }
+                                  }
+                                },
+                                "title": "Mercado Pago / Virtual POS token"
                               },
                               "virtualpos": {
                                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -41411,6 +42005,32 @@
           }
         }
       },
+      "Mercadopago": {
+        "description": "Nested payload for `type=mercadopago` payment methods.",
+        "type": "object",
+        "properties": {
+          "providers": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "available": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "preferred": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            }
+          }
+        },
+        "additionalProperties": false,
+        "title": "Mercado Pago / Virtual POS token"
+      },
       "VirtualPos": {
         "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
         "type": "object",
@@ -41547,7 +42167,7 @@
             ]
           },
           "type": {
-            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
             "type": "string",
             "example": "card",
             "enum": [
@@ -41556,6 +42176,7 @@
               "cbu",
               "cvu",
               "transfer",
+              "mercadopago",
               "virtualpos"
             ]
           },
@@ -41867,6 +42488,32 @@
                 }
               }
             }
+          },
+          "mercadopago": {
+            "description": "Nested payload for `type=mercadopago` payment methods.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "providers": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "available": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "preferred": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                }
+              }
+            },
+            "title": "Mercado Pago / Virtual POS token"
           },
           "virtualpos": {
             "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -44019,7 +44666,7 @@
                 ]
               },
               "type": {
-                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                 "type": "string",
                 "example": "card",
                 "enum": [
@@ -44028,6 +44675,7 @@
                   "cbu",
                   "cvu",
                   "transfer",
+                  "mercadopago",
                   "virtualpos"
                 ]
               },
@@ -44339,6 +44987,32 @@
                     }
                   }
                 }
+              },
+              "mercadopago": {
+                "description": "Nested payload for `type=mercadopago` payment methods.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "available": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "preferred": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "title": "Mercado Pago / Virtual POS token"
               },
               "virtualpos": {
                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -45080,7 +45754,7 @@
                 ]
               },
               "type": {
-                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                 "type": "string",
                 "example": "card",
                 "enum": [
@@ -45089,6 +45763,7 @@
                   "cbu",
                   "cvu",
                   "transfer",
+                  "mercadopago",
                   "virtualpos"
                 ]
               },
@@ -45400,6 +46075,32 @@
                     }
                   }
                 }
+              },
+              "mercadopago": {
+                "description": "Nested payload for `type=mercadopago` payment methods.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "available": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "preferred": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "title": "Mercado Pago / Virtual POS token"
               },
               "virtualpos": {
                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -46459,7 +47160,7 @@
                 ]
               },
               "type": {
-                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                 "type": "string",
                 "example": "card",
                 "enum": [
@@ -46468,6 +47169,7 @@
                   "cbu",
                   "cvu",
                   "transfer",
+                  "mercadopago",
                   "virtualpos"
                 ]
               },
@@ -46780,6 +47482,32 @@
                   }
                 }
               },
+              "mercadopago": {
+                "description": "Nested payload for `type=mercadopago` payment methods.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "available": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "preferred": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "title": "Mercado Pago / Virtual POS token"
+              },
               "virtualpos": {
                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
                 "type": "object",
@@ -47017,32 +47745,6 @@
         "description": "Fuerza el procesamiento instantáneo del primer pago de la suscripción, proporcionando un estado inmediato de `approved` o `rejected` dentro de la respuesta de la solicitud. Esta configuración elimina los reintentos automáticos para pagos fallidos, garantizando un resultado rápido y concluyente. Cuando se establece en `true`, el pago se procesa inmediatamente. Si falla, la suscripción quedará en estado `incomplete`` y no se realizará ningún reintento automático.\n",
         "type": "boolean",
         "example": true
-      },
-      "Mercadopago": {
-        "description": "Nested payload for `type=mercadopago` payment methods.",
-        "type": "object",
-        "properties": {
-          "providers": {
-            "type": "object",
-            "additionalProperties": false,
-            "properties": {
-              "available": {
-                "type": "array",
-                "items": {
-                  "type": "string"
-                }
-              },
-              "preferred": {
-                "type": [
-                  "null",
-                  "string"
-                ]
-              }
-            }
-          }
-        },
-        "additionalProperties": false,
-        "title": "Mercado Pago / Virtual POS token"
       },
       "api-response": {
         "description": "A better exclusion of the two groups of properties, using oneOf.",
@@ -49203,7 +49905,7 @@
                 ]
               },
               "type": {
-                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                 "type": "string",
                 "example": "card",
                 "enum": [
@@ -49212,6 +49914,7 @@
                   "cbu",
                   "cvu",
                   "transfer",
+                  "mercadopago",
                   "virtualpos"
                 ]
               },
@@ -49523,6 +50226,32 @@
                     }
                   }
                 }
+              },
+              "mercadopago": {
+                "description": "Nested payload for `type=mercadopago` payment methods.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "available": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "preferred": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "title": "Mercado Pago / Virtual POS token"
               },
               "virtualpos": {
                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -50120,7 +50849,7 @@
                 ]
               },
               "type": {
-                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                 "type": "string",
                 "example": "card",
                 "enum": [
@@ -50129,6 +50858,7 @@
                   "cbu",
                   "cvu",
                   "transfer",
+                  "mercadopago",
                   "virtualpos"
                 ]
               },
@@ -50440,6 +51170,32 @@
                     }
                   }
                 }
+              },
+              "mercadopago": {
+                "description": "Nested payload for `type=mercadopago` payment methods.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "available": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "preferred": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "title": "Mercado Pago / Virtual POS token"
               },
               "virtualpos": {
                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -50816,7 +51572,7 @@
             ]
           },
           "type": {
-            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+            "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
             "type": "string",
             "example": "card",
             "enum": [
@@ -50825,6 +51581,7 @@
               "cbu",
               "cvu",
               "transfer",
+              "mercadopago",
               "virtualpos"
             ]
           },
@@ -51136,6 +51893,32 @@
                 }
               }
             }
+          },
+          "mercadopago": {
+            "description": "Nested payload for `type=mercadopago` payment methods.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "providers": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "available": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "preferred": {
+                    "type": [
+                      "null",
+                      "string"
+                    ]
+                  }
+                }
+              }
+            },
+            "title": "Mercado Pago / Virtual POS token"
           },
           "virtualpos": {
             "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",
@@ -52097,7 +52880,7 @@
                 ]
               },
               "type": {
-                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, o `virtualpos`.",
+                "description": "Tipo de medio de pago. Uno de: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, o `virtualpos`.",
                 "type": "string",
                 "example": "card",
                 "enum": [
@@ -52106,6 +52889,7 @@
                   "cbu",
                   "cvu",
                   "transfer",
+                  "mercadopago",
                   "virtualpos"
                 ]
               },
@@ -52417,6 +53201,32 @@
                     }
                   }
                 }
+              },
+              "mercadopago": {
+                "description": "Nested payload for `type=mercadopago` payment methods.",
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "providers": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "available": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "preferred": {
+                        "type": [
+                          "null",
+                          "string"
+                        ]
+                      }
+                    }
+                  }
+                },
+                "title": "Mercado Pago / Virtual POS token"
               },
               "virtualpos": {
                 "description": "Detalles de un método de pago enrolado a través de VirtualPos (Chile). El\ntoken de la tarjeta enrolada queda vinculado a un gateway VirtualPos\nespecífico de tu cuenta.",

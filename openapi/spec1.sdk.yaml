@@ -5242,7 +5242,7 @@ paths:
                           enum:
                             - payment_method
                         type:
-                          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                           type: string
                           example: card
                           enum:
@@ -5251,6 +5251,7 @@ paths:
                             - cbu
                             - cvu
                             - transfer
+                            - mercadopago
                             - virtualpos
                         card:
                           description: This object represents a credit card of your account.
@@ -5483,6 +5484,24 @@ paths:
                                     - 'null'
                                     - string
                                   example: null
+                        mercadopago:
+                          description: Nested payload for `type=mercadopago` payment methods.
+                          type: object
+                          additionalProperties: false
+                          properties:
+                            providers:
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                available:
+                                  type: array
+                                  items:
+                                    type: string
+                                preferred:
+                                  type:
+                                    - 'null'
+                                    - string
+                          title: Mercado Pago / Virtual POS token
                         virtualpos:
                           description: |-
                             Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -14927,7 +14946,7 @@ paths:
                               enum:
                                 - payment_method
                             type:
-                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                               type: string
                               example: card
                               enum:
@@ -14936,6 +14955,7 @@ paths:
                                 - cbu
                                 - cvu
                                 - transfer
+                                - mercadopago
                                 - virtualpos
                             card:
                               description: This object represents a credit card of your account.
@@ -15168,6 +15188,24 @@ paths:
                                         - 'null'
                                         - string
                                       example: null
+                            mercadopago:
+                              description: Nested payload for `type=mercadopago` payment methods.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                providers:
+                                  type: object
+                                  additionalProperties: false
+                                  properties:
+                                    available:
+                                      type: array
+                                      items:
+                                        type: string
+                                    preferred:
+                                      type:
+                                        - 'null'
+                                        - string
+                              title: Mercado Pago / Virtual POS token
                             virtualpos:
                               description: |-
                                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -15868,7 +15906,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -15877,6 +15915,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -16109,6 +16148,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -16802,7 +16859,7 @@ paths:
                               enum:
                                 - payment_method
                             type:
-                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                               type: string
                               example: card
                               enum:
@@ -16811,6 +16868,7 @@ paths:
                                 - cbu
                                 - cvu
                                 - transfer
+                                - mercadopago
                                 - virtualpos
                             card:
                               description: This object represents a credit card of your account.
@@ -17043,6 +17101,24 @@ paths:
                                         - 'null'
                                         - string
                                       example: null
+                            mercadopago:
+                              description: Nested payload for `type=mercadopago` payment methods.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                providers:
+                                  type: object
+                                  additionalProperties: false
+                                  properties:
+                                    available:
+                                      type: array
+                                      items:
+                                        type: string
+                                    preferred:
+                                      type:
+                                        - 'null'
+                                        - string
+                              title: Mercado Pago / Virtual POS token
                             virtualpos:
                               description: |-
                                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -17484,7 +17560,7 @@ paths:
                           enum:
                             - payment_method
                         type:
-                          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                           type: string
                           example: card
                           enum:
@@ -17493,6 +17569,7 @@ paths:
                             - cbu
                             - cvu
                             - transfer
+                            - mercadopago
                             - virtualpos
                         card:
                           description: This object represents a credit card of your account.
@@ -17725,6 +17802,24 @@ paths:
                                     - 'null'
                                     - string
                                   example: null
+                        mercadopago:
+                          description: Nested payload for `type=mercadopago` payment methods.
+                          type: object
+                          additionalProperties: false
+                          properties:
+                            providers:
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                available:
+                                  type: array
+                                  items:
+                                    type: string
+                                preferred:
+                                  type:
+                                    - 'null'
+                                    - string
+                          title: Mercado Pago / Virtual POS token
                         virtualpos:
                           description: |-
                             Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -18317,7 +18412,7 @@ paths:
                         enum:
                           - payment_method
                       type:
-                        description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                        description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                         type: string
                         example: card
                         enum:
@@ -18326,6 +18421,7 @@ paths:
                           - cbu
                           - cvu
                           - transfer
+                          - mercadopago
                           - virtualpos
                       card:
                         description: This object represents a credit card of your account.
@@ -18558,6 +18654,24 @@ paths:
                                   - 'null'
                                   - string
                                 example: null
+                      mercadopago:
+                        description: Nested payload for `type=mercadopago` payment methods.
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          providers:
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              available:
+                                type: array
+                                items:
+                                  type: string
+                              preferred:
+                                type:
+                                  - 'null'
+                                  - string
+                        title: Mercado Pago / Virtual POS token
                       virtualpos:
                         description: |-
                           Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -19138,7 +19252,7 @@ paths:
                         enum:
                           - payment_method
                       type:
-                        description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                        description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                         type: string
                         example: card
                         enum:
@@ -19147,6 +19261,7 @@ paths:
                           - cbu
                           - cvu
                           - transfer
+                          - mercadopago
                           - virtualpos
                       card:
                         description: This object represents a credit card of your account.
@@ -19379,6 +19494,24 @@ paths:
                                   - 'null'
                                   - string
                                 example: null
+                      mercadopago:
+                        description: Nested payload for `type=mercadopago` payment methods.
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          providers:
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              available:
+                                type: array
+                                items:
+                                  type: string
+                              preferred:
+                                type:
+                                  - 'null'
+                                  - string
+                        title: Mercado Pago / Virtual POS token
                       virtualpos:
                         description: |-
                           Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -19736,7 +19869,7 @@ paths:
                           enum:
                             - payment_method
                         type:
-                          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                           type: string
                           example: card
                           enum:
@@ -19745,6 +19878,7 @@ paths:
                             - cbu
                             - cvu
                             - transfer
+                            - mercadopago
                             - virtualpos
                         card:
                           description: This object represents a credit card of your account.
@@ -19977,6 +20111,24 @@ paths:
                                     - 'null'
                                     - string
                                   example: null
+                        mercadopago:
+                          description: Nested payload for `type=mercadopago` payment methods.
+                          type: object
+                          additionalProperties: false
+                          properties:
+                            providers:
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                available:
+                                  type: array
+                                  items:
+                                    type: string
+                                preferred:
+                                  type:
+                                    - 'null'
+                                    - string
+                          title: Mercado Pago / Virtual POS token
                         virtualpos:
                           description: |-
                             Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -21214,7 +21366,7 @@ paths:
                               enum:
                                 - payment_method
                             type:
-                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                               type: string
                               example: card
                               enum:
@@ -21223,6 +21375,7 @@ paths:
                                 - cbu
                                 - cvu
                                 - transfer
+                                - mercadopago
                                 - virtualpos
                             card:
                               description: This object represents a credit card of your account.
@@ -21455,6 +21608,24 @@ paths:
                                         - 'null'
                                         - string
                                       example: null
+                            mercadopago:
+                              description: Nested payload for `type=mercadopago` payment methods.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                providers:
+                                  type: object
+                                  additionalProperties: false
+                                  properties:
+                                    available:
+                                      type: array
+                                      items:
+                                        type: string
+                                    preferred:
+                                      type:
+                                        - 'null'
+                                        - string
+                              title: Mercado Pago / Virtual POS token
                             virtualpos:
                               description: |-
                                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -22336,7 +22507,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -22345,6 +22516,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -22577,6 +22749,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -23313,7 +23503,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -23322,6 +23512,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -23554,6 +23745,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -24324,7 +24533,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -24333,6 +24542,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -24565,6 +24775,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -25632,7 +25860,7 @@ paths:
                         enum:
                           - payment_method
                       type:
-                        description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                        description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                         type: string
                         example: card
                         enum:
@@ -25641,6 +25869,7 @@ paths:
                           - cbu
                           - cvu
                           - transfer
+                          - mercadopago
                           - virtualpos
                       card:
                         description: This object represents a credit card of your account.
@@ -25873,6 +26102,24 @@ paths:
                                   - 'null'
                                   - string
                                 example: null
+                      mercadopago:
+                        description: Nested payload for `type=mercadopago` payment methods.
+                        type: object
+                        additionalProperties: false
+                        properties:
+                          providers:
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              available:
+                                type: array
+                                items:
+                                  type: string
+                              preferred:
+                                type:
+                                  - 'null'
+                                  - string
+                        title: Mercado Pago / Virtual POS token
                       virtualpos:
                         description: |-
                           Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -27187,7 +27434,7 @@ paths:
                               enum:
                                 - payment_method
                             type:
-                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                               type: string
                               example: card
                               enum:
@@ -27196,6 +27443,7 @@ paths:
                                 - cbu
                                 - cvu
                                 - transfer
+                                - mercadopago
                                 - virtualpos
                             card:
                               description: This object represents a credit card of your account.
@@ -27428,6 +27676,24 @@ paths:
                                         - 'null'
                                         - string
                                       example: null
+                            mercadopago:
+                              description: Nested payload for `type=mercadopago` payment methods.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                providers:
+                                  type: object
+                                  additionalProperties: false
+                                  properties:
+                                    available:
+                                      type: array
+                                      items:
+                                        type: string
+                                    preferred:
+                                      type:
+                                        - 'null'
+                                        - string
+                              title: Mercado Pago / Virtual POS token
                             virtualpos:
                               description: |-
                                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -30243,7 +30509,7 @@ paths:
                               enum:
                                 - payment_method
                             type:
-                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                               type: string
                               example: card
                               enum:
@@ -30252,6 +30518,7 @@ paths:
                                 - cbu
                                 - cvu
                                 - transfer
+                                - mercadopago
                                 - virtualpos
                             card:
                               description: This object represents a credit card of your account.
@@ -30484,6 +30751,24 @@ paths:
                                         - 'null'
                                         - string
                                       example: null
+                            mercadopago:
+                              description: Nested payload for `type=mercadopago` payment methods.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                providers:
+                                  type: object
+                                  additionalProperties: false
+                                  properties:
+                                    available:
+                                      type: array
+                                      items:
+                                        type: string
+                                    preferred:
+                                      type:
+                                        - 'null'
+                                        - string
+                              title: Mercado Pago / Virtual POS token
                             virtualpos:
                               description: |-
                                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -31216,7 +31501,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -31225,6 +31510,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -31457,6 +31743,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -32124,7 +32428,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -32133,6 +32437,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -32365,6 +32670,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -33083,7 +33406,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -33092,6 +33415,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -33324,6 +33648,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -33918,7 +34260,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -33927,6 +34269,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -34159,6 +34502,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -34719,7 +35080,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -34728,6 +35089,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -34960,6 +35322,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -35526,7 +35906,7 @@ paths:
                             enum:
                               - payment_method
                           type:
-                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                            description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                             type: string
                             example: card
                             enum:
@@ -35535,6 +35915,7 @@ paths:
                               - cbu
                               - cvu
                               - transfer
+                              - mercadopago
                               - virtualpos
                           card:
                             description: This object represents a credit card of your account.
@@ -35767,6 +36148,24 @@ paths:
                                       - 'null'
                                       - string
                                     example: null
+                          mercadopago:
+                            description: Nested payload for `type=mercadopago` payment methods.
+                            type: object
+                            additionalProperties: false
+                            properties:
+                              providers:
+                                type: object
+                                additionalProperties: false
+                                properties:
+                                  available:
+                                    type: array
+                                    items:
+                                      type: string
+                                  preferred:
+                                    type:
+                                      - 'null'
+                                      - string
+                            title: Mercado Pago / Virtual POS token
                           virtualpos:
                             description: |-
                               Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -36350,7 +36749,7 @@ paths:
                               enum:
                                 - payment_method
                             type:
-                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+                              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
                               type: string
                               example: card
                               enum:
@@ -36359,6 +36758,7 @@ paths:
                                 - cbu
                                 - cvu
                                 - transfer
+                                - mercadopago
                                 - virtualpos
                             card:
                               description: This object represents a credit card of your account.
@@ -36591,6 +36991,24 @@ paths:
                                         - 'null'
                                         - string
                                       example: null
+                            mercadopago:
+                              description: Nested payload for `type=mercadopago` payment methods.
+                              type: object
+                              additionalProperties: false
+                              properties:
+                                providers:
+                                  type: object
+                                  additionalProperties: false
+                                  properties:
+                                    available:
+                                      type: array
+                                      items:
+                                        type: string
+                                    preferred:
+                                      type:
+                                        - 'null'
+                                        - string
+                              title: Mercado Pago / Virtual POS token
                             virtualpos:
                               description: |-
                                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -40181,6 +40599,24 @@ components:
                 - 'null'
                 - string
               example: null
+    Mercadopago:
+      description: Nested payload for `type=mercadopago` payment methods.
+      type: object
+      properties:
+        providers:
+          type: object
+          additionalProperties: false
+          properties:
+            available:
+              type: array
+              items:
+                type: string
+            preferred:
+              type:
+                - 'null'
+                - string
+      additionalProperties: false
+      title: Mercado Pago / Virtual POS token
     VirtualPos:
       description: |-
         Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -40305,7 +40741,7 @@ components:
           enum:
             - payment_method
         type:
-          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
           type: string
           example: card
           enum:
@@ -40314,6 +40750,7 @@ components:
             - cbu
             - cvu
             - transfer
+            - mercadopago
             - virtualpos
         card:
           description: This object represents a credit card of your account.
@@ -40546,6 +40983,24 @@ components:
                     - 'null'
                     - string
                   example: null
+        mercadopago:
+          description: Nested payload for `type=mercadopago` payment methods.
+          type: object
+          additionalProperties: false
+          properties:
+            providers:
+              type: object
+              additionalProperties: false
+              properties:
+                available:
+                  type: array
+                  items:
+                    type: string
+                preferred:
+                  type:
+                    - 'null'
+                    - string
+          title: Mercado Pago / Virtual POS token
         virtualpos:
           description: |-
             Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -42242,7 +42697,7 @@ components:
               enum:
                 - payment_method
             type:
-              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
               type: string
               example: card
               enum:
@@ -42251,6 +42706,7 @@ components:
                 - cbu
                 - cvu
                 - transfer
+                - mercadopago
                 - virtualpos
             card:
               description: This object represents a credit card of your account.
@@ -42483,6 +42939,24 @@ components:
                         - 'null'
                         - string
                       example: null
+            mercadopago:
+              description: Nested payload for `type=mercadopago` payment methods.
+              type: object
+              additionalProperties: false
+              properties:
+                providers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    available:
+                      type: array
+                      items:
+                        type: string
+                    preferred:
+                      type:
+                        - 'null'
+                        - string
+              title: Mercado Pago / Virtual POS token
             virtualpos:
               description: |-
                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -43093,7 +43567,7 @@ components:
               enum:
                 - payment_method
             type:
-              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
               type: string
               example: card
               enum:
@@ -43102,6 +43576,7 @@ components:
                 - cbu
                 - cvu
                 - transfer
+                - mercadopago
                 - virtualpos
             card:
               description: This object represents a credit card of your account.
@@ -43334,6 +43809,24 @@ components:
                         - 'null'
                         - string
                       example: null
+            mercadopago:
+              description: Nested payload for `type=mercadopago` payment methods.
+              type: object
+              additionalProperties: false
+              properties:
+                providers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    available:
+                      type: array
+                      items:
+                        type: string
+                    preferred:
+                      type:
+                        - 'null'
+                        - string
+              title: Mercado Pago / Virtual POS token
             virtualpos:
               description: |-
                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -44182,7 +44675,7 @@ components:
               enum:
                 - payment_method
             type:
-              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
               type: string
               example: card
               enum:
@@ -44191,6 +44684,7 @@ components:
                 - cbu
                 - cvu
                 - transfer
+                - mercadopago
                 - virtualpos
             card:
               description: This object represents a credit card of your account.
@@ -44423,6 +44917,24 @@ components:
                         - 'null'
                         - string
                       example: null
+            mercadopago:
+              description: Nested payload for `type=mercadopago` payment methods.
+              type: object
+              additionalProperties: false
+              properties:
+                providers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    available:
+                      type: array
+                      items:
+                        type: string
+                    preferred:
+                      type:
+                        - 'null'
+                        - string
+              title: Mercado Pago / Virtual POS token
             virtualpos:
               description: |-
                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -44636,24 +45148,6 @@ components:
         Forces instantaneous payment processing for the first payment of the subscription. This provides an immediate status of either `approved` or `rejected` within the request response. This setting eliminates automatic retries for failed payments, ensuring a swift and conclusive outcome. When set to `true`, the payment is processed immediately. If it fails, the subscription will remain in state `incomplete` and no automatic retries will be attempted.
       type: boolean
       example: true
-    Mercadopago:
-      description: Nested payload for `type=mercadopago` payment methods.
-      type: object
-      properties:
-        providers:
-          type: object
-          additionalProperties: false
-          properties:
-            available:
-              type: array
-              items:
-                type: string
-            preferred:
-              type:
-                - 'null'
-                - string
-      additionalProperties: false
-      title: Mercado Pago / Virtual POS token
     api-response:
       description: A better exclusion of the two groups of properties, using oneOf.
       type: object
@@ -46299,7 +46793,7 @@ components:
               enum:
                 - payment_method
             type:
-              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
               type: string
               example: card
               enum:
@@ -46308,6 +46802,7 @@ components:
                 - cbu
                 - cvu
                 - transfer
+                - mercadopago
                 - virtualpos
             card:
               description: This object represents a credit card of your account.
@@ -46540,6 +47035,24 @@ components:
                         - 'null'
                         - string
                       example: null
+            mercadopago:
+              description: Nested payload for `type=mercadopago` payment methods.
+              type: object
+              additionalProperties: false
+              properties:
+                providers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    available:
+                      type: array
+                      items:
+                        type: string
+                    preferred:
+                      type:
+                        - 'null'
+                        - string
+              title: Mercado Pago / Virtual POS token
             virtualpos:
               description: |-
                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -47032,7 +47545,7 @@ components:
               enum:
                 - payment_method
             type:
-              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
               type: string
               example: card
               enum:
@@ -47041,6 +47554,7 @@ components:
                 - cbu
                 - cvu
                 - transfer
+                - mercadopago
                 - virtualpos
             card:
               description: This object represents a credit card of your account.
@@ -47273,6 +47787,24 @@ components:
                         - 'null'
                         - string
                       example: null
+            mercadopago:
+              description: Nested payload for `type=mercadopago` payment methods.
+              type: object
+              additionalProperties: false
+              properties:
+                providers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    available:
+                      type: array
+                      items:
+                        type: string
+                    preferred:
+                      type:
+                        - 'null'
+                        - string
+              title: Mercado Pago / Virtual POS token
             virtualpos:
               description: |-
                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -47596,7 +48128,7 @@ components:
           enum:
             - payment_method
         type:
-          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+          description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
           type: string
           example: card
           enum:
@@ -47605,6 +48137,7 @@ components:
             - cbu
             - cvu
             - transfer
+            - mercadopago
             - virtualpos
         card:
           description: This object represents a credit card of your account.
@@ -47837,6 +48370,24 @@ components:
                     - 'null'
                     - string
                   example: null
+        mercadopago:
+          description: Nested payload for `type=mercadopago` payment methods.
+          type: object
+          additionalProperties: false
+          properties:
+            providers:
+              type: object
+              additionalProperties: false
+              properties:
+                available:
+                  type: array
+                  items:
+                    type: string
+                preferred:
+                  type:
+                    - 'null'
+                    - string
+          title: Mercado Pago / Virtual POS token
         virtualpos:
           description: |-
             Details of a payment method enrolled through VirtualPos (Chile). The enrolled
@@ -48605,7 +49156,7 @@ components:
               enum:
                 - payment_method
             type:
-              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, or `virtualpos`.'
+              description: 'Type of payment method. One of: `card`, `sepa_debit`, `cbu`, `cvu`, `transfer`, `mercadopago`, or `virtualpos`.'
               type: string
               example: card
               enum:
@@ -48614,6 +49165,7 @@ components:
                 - cbu
                 - cvu
                 - transfer
+                - mercadopago
                 - virtualpos
             card:
               description: This object represents a credit card of your account.
@@ -48846,6 +49398,24 @@ components:
                         - 'null'
                         - string
                       example: null
+            mercadopago:
+              description: Nested payload for `type=mercadopago` payment methods.
+              type: object
+              additionalProperties: false
+              properties:
+                providers:
+                  type: object
+                  additionalProperties: false
+                  properties:
+                    available:
+                      type: array
+                      items:
+                        type: string
+                    preferred:
+                      type:
+                        - 'null'
+                        - string
+              title: Mercado Pago / Virtual POS token
             virtualpos:
               description: |-
                 Details of a payment method enrolled through VirtualPos (Chile). The enrolled
