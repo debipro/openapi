@@ -21787,7 +21787,7 @@ paths:
                             - object
                           example: null
                         return_url:
-                          description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+                          description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
                           type:
                             - 'null'
                             - string
@@ -22144,7 +22144,7 @@ paths:
                   type: string
                 return_url:
                   description: |
-                    URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi (por ejemplo Mercado Pago Wallet o un desafío 3DS), sea cual sea el resultado: aprobado, pendiente, rechazado o abandonado sin pagar. Debi agrega `payment_id` y `status` a la query y conserva la query o el fragmento que hayas puesto.
+                    URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi (por ejemplo Mercado Pago Wallet o un desafío 3DS), sea cual sea el resultado: aprobado, pendiente, rechazado o abandonado sin pagar. Debi agrega `payment_id` y `status` a la query y conserva la query o el fragmento que hayas puesto.
 
                     El `status` de la URL es una pista, no una confirmación: cualquiera puede editar una URL. Confirmá el resultado con [Obtener un pago](#operation/PaymentsGetPayment) o los webhooks `payment.*` antes de entregar el pedido.
 
@@ -22919,7 +22919,7 @@ paths:
                           - object
                         example: null
                       return_url:
-                        description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+                        description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
                         type:
                           - 'null'
                           - string
@@ -23907,7 +23907,7 @@ paths:
                           - object
                         example: null
                       return_url:
-                        description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+                        description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
                         type:
                           - 'null'
                           - string
@@ -24929,7 +24929,7 @@ paths:
                           - object
                         example: null
                       return_url:
-                        description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+                        description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
                         type:
                           - 'null'
                           - string
@@ -26248,7 +26248,7 @@ paths:
                       - object
                     example: null
                   return_url:
-                    description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+                    description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
                     type:
                       - 'null'
                       - string
@@ -27814,7 +27814,7 @@ paths:
                             - object
                           example: null
                         return_url:
-                          description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+                          description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
                           type:
                             - 'null'
                             - string
@@ -43890,7 +43890,7 @@ components:
             - object
           example: null
         return_url:
-          description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+          description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
           type:
             - 'null'
             - string
@@ -47885,7 +47885,7 @@ components:
             - object
           example: null
         return_url:
-          description: URL HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
+          description: URL HTTP o HTTPS a la que se envía al cliente después de un paso de pago fuera de Debi, con `payment_id` y `status` agregados. `null` si el pago se creó sin una. Ver `return_url` en [Crear un pago](#operation/PaymentsCreatePayment).
           type:
             - 'null'
             - string

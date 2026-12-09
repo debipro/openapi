@@ -21619,7 +21619,7 @@ paths:
                             - object
                           example: null
                         return_url:
-                          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                          description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
                           type:
                             - 'null'
                             - string
@@ -21974,7 +21974,7 @@ paths:
                   type: string
                 return_url:
                   description: |
-                    HTTPS URL where the customer is sent after an off-site payment step (for example Mercado Pago Wallet or a 3DS challenge), whatever the outcome: approved, pending, rejected, or left without paying. Debi appends `payment_id` and `status` to its query string and keeps any query or fragment you set.
+                    HTTP or HTTPS URL where the customer is sent after an off-site payment step (for example Mercado Pago Wallet or a 3DS challenge), whatever the outcome: approved, pending, rejected, or left without paying. Debi appends `payment_id` and `status` to its query string and keeps any query or fragment you set.
 
                     The `status` in the URL is a hint, not a confirmation: anyone can edit a URL. Confirm the outcome with [Retrieve a payment](#operation/PaymentsGetPayment) or the `payment.*` webhooks before fulfilling the order.
 
@@ -22741,7 +22741,7 @@ paths:
                           - object
                         example: null
                       return_url:
-                        description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                        description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
                         type:
                           - 'null'
                           - string
@@ -23718,7 +23718,7 @@ paths:
                           - object
                         example: null
                       return_url:
-                        description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                        description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
                         type:
                           - 'null'
                           - string
@@ -24729,7 +24729,7 @@ paths:
                           - object
                         example: null
                       return_url:
-                        description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                        description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
                         type:
                           - 'null'
                           - string
@@ -26037,7 +26037,7 @@ paths:
                       - object
                     example: null
                   return_url:
-                    description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                    description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
                     type:
                       - 'null'
                       - string
@@ -27592,7 +27592,7 @@ paths:
                             - object
                           example: null
                         return_url:
-                          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+                          description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
                           type:
                             - 'null'
                             - string
@@ -43498,7 +43498,7 @@ components:
             - object
           example: null
         return_url:
-          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+          description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
           type:
             - 'null'
             - string
@@ -47437,7 +47437,7 @@ components:
             - object
           example: null
         return_url:
-          description: HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
+          description: HTTP or HTTPS URL where the customer is sent after an off-site payment step, with `payment_id` and `status` appended. `null` when the payment was created without one. See `return_url` in [Create a payment](#operation/PaymentsCreatePayment).
           type:
             - 'null'
             - string
