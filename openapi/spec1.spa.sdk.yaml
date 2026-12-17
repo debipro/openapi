@@ -9390,6 +9390,10 @@ paths:
                     import_id:
                       description: 'Responde a este archivo de presentación. Un `emulated_gateway_response` lo requiere y siempre emite la siguiente ventana de la cadena de esa importación: los resultados que Debi resolvió desde el último archivo, hasta la medianoche anterior, de modo que se puede pedir la misma importación repetidamente sin reportar un pago dos veces.'
                       type: string
+                    link_id:
+                      description: Para `payments_monthly`, `mandates` y `subscriptions`, exporta solo lo creado desde este [Link](#tag/Links). Los pagos incluyen los cobros de las suscripciones creadas desde él. Un ID que no es un Link de tu cuenta no exporta filas.
+                      type: string
+                      example: LKLj0JV8xzdMoRk549
                 begin_date:
                   description: Fecha de inicio para la exportación (requerido para algunos tipos de exportación). No se acepta para `emulated_gateway_response`, que siempre emite la siguiente ventana de la cadena de su importación; enviarla devuelve un error de validación.
                   type: string
@@ -9534,7 +9538,7 @@ paths:
               --url https://api.debi.pro/v1/exports \
               --header 'Authorization: Bearer sk_live_...' \
               --header 'content-type: application/json' \
-              --data '{"type":"payments_monthly","format":"csv","csv_delimiter":",","columns":[{"key":"string","label":"string"}],"display_timezone":"America/Argentina/Buenos_Aires","headings":true,"filters":{"import_id":"string"},"begin_date":"2025-01-01","end_date":"2025-01-31"}'
+              --data '{"type":"payments_monthly","format":"csv","csv_delimiter":",","columns":[{"key":"string","label":"string"}],"display_timezone":"America/Argentina/Buenos_Aires","headings":true,"filters":{"import_id":"string","link_id":"LKLj0JV8xzdMoRk549"},"begin_date":"2025-01-01","end_date":"2025-01-31"}'
         - lang: Node + Request
           source: |
             const request = require('request');
@@ -9553,7 +9557,7 @@ paths:
                 columns: [{key: 'string', label: 'string'}],
                 display_timezone: 'America/Argentina/Buenos_Aires',
                 headings: true,
-                filters: {import_id: 'string'},
+                filters: {import_id: 'string', link_id: 'LKLj0JV8xzdMoRk549'},
                 begin_date: '2025-01-01',
                 end_date: '2025-01-31'
               },
@@ -9578,7 +9582,7 @@ paths:
               'Authorization' => 'Bearer sk_live_...'
             ]);
 
-            $request->setBody('{"type":"payments_monthly","format":"csv","csv_delimiter":",","columns":[{"key":"string","label":"string"}],"display_timezone":"America/Argentina/Buenos_Aires","headings":true,"filters":{"import_id":"string"},"begin_date":"2025-01-01","end_date":"2025-01-31"}');
+            $request->setBody('{"type":"payments_monthly","format":"csv","csv_delimiter":",","columns":[{"key":"string","label":"string"}],"display_timezone":"America/Argentina/Buenos_Aires","headings":true,"filters":{"import_id":"string","link_id":"LKLj0JV8xzdMoRk549"},"begin_date":"2025-01-01","end_date":"2025-01-31"}');
 
             try {
               $response = $request->send();
@@ -9605,7 +9609,10 @@ paths:
                 ],
                 "display_timezone": "America/Argentina/Buenos_Aires",
                 "headings": True,
-                "filters": {"import_id": "string"},
+                "filters": {
+                    "import_id": "string",
+                    "link_id": "LKLj0JV8xzdMoRk549"
+                },
                 "begin_date": "2025-01-01",
                 "end_date": "2025-01-31"
             }
@@ -9622,7 +9629,7 @@ paths:
             HttpResponse<String> response = Unirest.post("https://api.debi.pro/v1/exports")
               .header("content-type", "application/json")
               .header("Authorization", "Bearer sk_live_...")
-              .body("{\"type\":\"payments_monthly\",\"format\":\"csv\",\"csv_delimiter\":\",\",\"columns\":[{\"key\":\"string\",\"label\":\"string\"}],\"display_timezone\":\"America/Argentina/Buenos_Aires\",\"headings\":true,\"filters\":{\"import_id\":\"string\"},\"begin_date\":\"2025-01-01\",\"end_date\":\"2025-01-31\"}")
+              .body("{\"type\":\"payments_monthly\",\"format\":\"csv\",\"csv_delimiter\":\",\",\"columns\":[{\"key\":\"string\",\"label\":\"string\"}],\"display_timezone\":\"America/Argentina/Buenos_Aires\",\"headings\":true,\"filters\":{\"import_id\":\"string\",\"link_id\":\"LKLj0JV8xzdMoRk549\"},\"begin_date\":\"2025-01-01\",\"end_date\":\"2025-01-31\"}")
               .asString();
         - lang: Ruby + Native
           source: |-
@@ -9639,7 +9646,7 @@ paths:
             request = Net::HTTP::Post.new(url)
             request["content-type"] = 'application/json'
             request["Authorization"] = 'Bearer sk_live_...'
-            request.body = "{\"type\":\"payments_monthly\",\"format\":\"csv\",\"csv_delimiter\":\",\",\"columns\":[{\"key\":\"string\",\"label\":\"string\"}],\"display_timezone\":\"America/Argentina/Buenos_Aires\",\"headings\":true,\"filters\":{\"import_id\":\"string\"},\"begin_date\":\"2025-01-01\",\"end_date\":\"2025-01-31\"}"
+            request.body = "{\"type\":\"payments_monthly\",\"format\":\"csv\",\"csv_delimiter\":\",\",\"columns\":[{\"key\":\"string\",\"label\":\"string\"}],\"display_timezone\":\"America/Argentina/Buenos_Aires\",\"headings\":true,\"filters\":{\"import_id\":\"string\",\"link_id\":\"LKLj0JV8xzdMoRk549\"},\"begin_date\":\"2025-01-01\",\"end_date\":\"2025-01-31\"}"
 
             response = http.request(request)
             puts response.read_body
