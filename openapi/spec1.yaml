@@ -10794,6 +10794,13 @@ paths:
           schema:
             type: string
           example: CS9PL8eeo8aB
+        - name: link_id
+          in: query
+          description: Show only mandates created through a given [Link](#tag/Links).
+          required: false
+          schema:
+            type: string
+          example: LKLj0JV8xzdMoRk549
         - name: created_at
           in: query
           description: A filter on the list, based on the object `created_at` field. The value can be a string with an integer Unix timestamp, or it can be a dictionary with a number of different query options.
@@ -11402,6 +11409,12 @@ paths:
                               format: date-time
                               example: 2022-02-11T23:19:22-03:00
                           title: Payment Method
+                        link_id:
+                          description: Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.
+                          type:
+                            - 'null'
+                            - string
+                          example: LKLj0JV8xzdMoRk549
                         metadata:
                           description: |
                             Set of [key-value pairs](#section/Metadata) that you can attach
@@ -12170,6 +12183,12 @@ paths:
                             format: date-time
                             example: 2022-02-11T23:19:22-03:00
                         title: Payment Method
+                      link_id:
+                        description: Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.
+                        type:
+                          - 'null'
+                          - string
+                        example: LKLj0JV8xzdMoRk549
                       metadata:
                         description: |
                           Set of [key-value pairs](#section/Metadata) that you can attach
@@ -12895,6 +12914,12 @@ paths:
                               format: date-time
                               example: 2022-02-11T23:19:22-03:00
                           title: Payment Method
+                        link_id:
+                          description: Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.
+                          type:
+                            - 'null'
+                            - string
+                          example: LKLj0JV8xzdMoRk549
                         metadata:
                           description: |
                             Set of [key-value pairs](#section/Metadata) that you can attach
@@ -15792,6 +15817,13 @@ paths:
           schema:
             type: string
           example: SBmX1MrZ77Mwq3
+        - name: link_id
+          in: query
+          description: 'Show only payments from a given [Link](#tag/Links): payments created by its checkout and charges of subscriptions created through it.'
+          required: false
+          schema:
+            type: string
+          example: LKLj0JV8xzdMoRk549
         - name: gateway_id
           in: query
           required: false
@@ -16209,6 +16241,12 @@ paths:
                             - 'null'
                             - string
                           example: SS167GrPwXyd90qQoK
+                        link_id:
+                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                          type:
+                            - 'null'
+                            - string
+                          example: LKLj0JV8xzdMoRk549
                         payment_method:
                           description: This object represents a payment method of your account.
                           type: object
@@ -17241,6 +17279,12 @@ paths:
                           - 'null'
                           - string
                         example: SS167GrPwXyd90qQoK
+                      link_id:
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        type:
+                          - 'null'
+                          - string
+                        example: LKLj0JV8xzdMoRk549
                       payment_method:
                         description: This object represents a payment method of your account.
                         type: object
@@ -18133,6 +18177,12 @@ paths:
                           - 'null'
                           - string
                         example: SS167GrPwXyd90qQoK
+                      link_id:
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        type:
+                          - 'null'
+                          - string
+                        example: LKLj0JV8xzdMoRk549
                       payment_method:
                         description: This object represents a payment method of your account.
                         type: object
@@ -19087,6 +19137,12 @@ paths:
                           - 'null'
                           - string
                         example: SS167GrPwXyd90qQoK
+                      link_id:
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        type:
+                          - 'null'
+                          - string
+                        example: LKLj0JV8xzdMoRk549
                       payment_method:
                         description: This object represents a payment method of your account.
                         type: object
@@ -20437,6 +20493,12 @@ paths:
                             - 'null'
                             - string
                           example: SS167GrPwXyd90qQoK
+                        link_id:
+                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                          type:
+                            - 'null'
+                            - string
+                          example: LKLj0JV8xzdMoRk549
                         payment_method:
                           description: This object represents a payment method of your account.
                           type: object
@@ -22657,6 +22719,13 @@ paths:
           required: false
           schema:
             type: string
+        - name: link_id
+          in: query
+          description: Show only subscriptions created through a given [Link](#tag/Links).
+          required: false
+          schema:
+            type: string
+          example: LKLj0JV8xzdMoRk549
         - name: statuses
           in: query
           required: false
@@ -32181,6 +32250,12 @@ components:
               format: date-time
               example: 2022-02-11T23:19:22-03:00
           title: Payment Method
+        link_id:
+          description: Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.
+          type:
+            - 'null'
+            - string
+          example: LKLj0JV8xzdMoRk549
         metadata:
           description: |
             Set of [key-value pairs](#section/Metadata) that you can attach
@@ -32611,6 +32686,12 @@ components:
             - 'null'
             - string
           example: SS167GrPwXyd90qQoK
+        link_id:
+          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+          type:
+            - 'null'
+            - string
+          example: LKLj0JV8xzdMoRk549
         payment_method:
           description: This object represents a payment method of your account.
           type: object
@@ -36245,6 +36326,12 @@ components:
               format: date-time
               example: 2022-02-11T23:19:22-03:00
           title: Payment Method
+        link_id:
+          description: Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.
+          type:
+            - 'null'
+            - string
+          example: LKLj0JV8xzdMoRk549
         metadata:
           description: |
             Set of [key-value pairs](#section/Metadata) that you can attach
@@ -36573,6 +36660,12 @@ components:
             - 'null'
             - string
           example: SS167GrPwXyd90qQoK
+        link_id:
+          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+          type:
+            - 'null'
+            - string
+          example: LKLj0JV8xzdMoRk549
         payment_method:
           description: This object represents a payment method of your account.
           type: object

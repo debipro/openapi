@@ -15242,6 +15242,16 @@
             "example": "CS9PL8eeo8aB"
           },
           {
+            "name": "link_id",
+            "in": "query",
+            "description": "Show only mandates created through a given [Link](#tag/Links).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "LKLj0JV8xzdMoRk549"
+          },
+          {
             "name": "created_at",
             "in": "query",
             "description": "A filter on the list, based on the object `created_at` field. The value can be a string with an integer Unix timestamp, or it can be a dictionary with a number of different query options.",
@@ -16008,6 +16018,14 @@
                             },
                             "title": "Payment Method"
                           },
+                          "link_id": {
+                            "description": "Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
+                          },
                           "metadata": {
                             "description": "Set of [key-value pairs](#section/Metadata) that you can attach\nto an object. This can be useful for storing additional\ninformation about the object in a structured format.\nAll keys can be unset by posting `null` value to `metadata`.\n",
                             "type": [
@@ -16161,27 +16179,27 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request GET \\\n  --url 'https://api.debi.pro/v1/mandates?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer sk_live_...'"
+            "source": "curl --request GET \\\n  --url 'https://api.debi.pro/v1/mandates?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer sk_live_...'"
           },
           {
             "lang": "Node + Request",
-            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://api.debi.pro/v1/mandates',\n  qs: {\n    all: 'SOME_BOOLEAN_VALUE',\n    customer_id: 'SOME_STRING_VALUE',\n    created_at: 'SOME_OBJECT_VALUE',\n    ending_before: 'SOME_STRING_VALUE',\n    limit: 'SOME_INTEGER_VALUE',\n    starting_after: 'SOME_STRING_VALUE'\n  },\n  headers: {Authorization: 'Bearer sk_live_...'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
+            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://api.debi.pro/v1/mandates',\n  qs: {\n    all: 'SOME_BOOLEAN_VALUE',\n    customer_id: 'SOME_STRING_VALUE',\n    link_id: 'SOME_STRING_VALUE',\n    created_at: 'SOME_OBJECT_VALUE',\n    ending_before: 'SOME_STRING_VALUE',\n    limit: 'SOME_INTEGER_VALUE',\n    starting_after: 'SOME_STRING_VALUE'\n  },\n  headers: {Authorization: 'Bearer sk_live_...'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
           },
           {
             "lang": "Php + Http1",
-            "source": "<?php\n\n$request = new HttpRequest();\n$request->setUrl('https://api.debi.pro/v1/mandates');\n$request->setMethod(HTTP_METH_GET);\n\n$request->setQueryData([\n  'all' => 'SOME_BOOLEAN_VALUE',\n  'customer_id' => 'SOME_STRING_VALUE',\n  'created_at' => 'SOME_OBJECT_VALUE',\n  'ending_before' => 'SOME_STRING_VALUE',\n  'limit' => 'SOME_INTEGER_VALUE',\n  'starting_after' => 'SOME_STRING_VALUE'\n]);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer sk_live_...'\n]);\n\ntry {\n  $response = $request->send();\n\n  echo $response->getBody();\n} catch (HttpException $ex) {\n  echo $ex;\n}"
+            "source": "<?php\n\n$request = new HttpRequest();\n$request->setUrl('https://api.debi.pro/v1/mandates');\n$request->setMethod(HTTP_METH_GET);\n\n$request->setQueryData([\n  'all' => 'SOME_BOOLEAN_VALUE',\n  'customer_id' => 'SOME_STRING_VALUE',\n  'link_id' => 'SOME_STRING_VALUE',\n  'created_at' => 'SOME_OBJECT_VALUE',\n  'ending_before' => 'SOME_STRING_VALUE',\n  'limit' => 'SOME_INTEGER_VALUE',\n  'starting_after' => 'SOME_STRING_VALUE'\n]);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer sk_live_...'\n]);\n\ntry {\n  $response = $request->send();\n\n  echo $response->getBody();\n} catch (HttpException $ex) {\n  echo $ex;\n}"
           },
           {
             "lang": "Python + Requests",
-            "source": "import requests\n\nurl = \"https://api.debi.pro/v1/mandates\"\n\nquerystring = {\"all\":\"SOME_BOOLEAN_VALUE\",\"customer_id\":\"SOME_STRING_VALUE\",\"created_at\":\"SOME_OBJECT_VALUE\",\"ending_before\":\"SOME_STRING_VALUE\",\"limit\":\"SOME_INTEGER_VALUE\",\"starting_after\":\"SOME_STRING_VALUE\"}\n\nheaders = {\"Authorization\": \"Bearer sk_live_...\"}\n\nresponse = requests.request(\"GET\", url, headers=headers, params=querystring)\n\nprint(response.text)"
+            "source": "import requests\n\nurl = \"https://api.debi.pro/v1/mandates\"\n\nquerystring = {\"all\":\"SOME_BOOLEAN_VALUE\",\"customer_id\":\"SOME_STRING_VALUE\",\"link_id\":\"SOME_STRING_VALUE\",\"created_at\":\"SOME_OBJECT_VALUE\",\"ending_before\":\"SOME_STRING_VALUE\",\"limit\":\"SOME_INTEGER_VALUE\",\"starting_after\":\"SOME_STRING_VALUE\"}\n\nheaders = {\"Authorization\": \"Bearer sk_live_...\"}\n\nresponse = requests.request(\"GET\", url, headers=headers, params=querystring)\n\nprint(response.text)"
           },
           {
             "lang": "Java + Unirest",
-            "source": "HttpResponse<String> response = Unirest.get(\"https://api.debi.pro/v1/mandates?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n  .header(\"Authorization\", \"Bearer sk_live_...\")\n  .asString();"
+            "source": "HttpResponse<String> response = Unirest.get(\"https://api.debi.pro/v1/mandates?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n  .header(\"Authorization\", \"Bearer sk_live_...\")\n  .asString();"
           },
           {
             "lang": "Ruby + Native",
-            "source": "require 'uri'\nrequire 'net/http'\nrequire 'openssl'\n\nurl = URI(\"https://api.debi.pro/v1/mandates?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n\nhttp = Net::HTTP.new(url.host, url.port)\nhttp.use_ssl = true\nhttp.verify_mode = OpenSSL::SSL::VERIFY_NONE\n\nrequest = Net::HTTP::Get.new(url)\nrequest[\"Authorization\"] = 'Bearer sk_live_...'\n\nresponse = http.request(request)\nputs response.read_body"
+            "source": "require 'uri'\nrequire 'net/http'\nrequire 'openssl'\n\nurl = URI(\"https://api.debi.pro/v1/mandates?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n\nhttp = Net::HTTP.new(url.host, url.port)\nhttp.use_ssl = true\nhttp.verify_mode = OpenSSL::SSL::VERIFY_NONE\n\nrequest = Net::HTTP::Get.new(url)\nrequest[\"Authorization\"] = 'Bearer sk_live_...'\n\nresponse = http.request(request)\nputs response.read_body"
           },
           {
             "lang": "Debi CLI",
@@ -17051,6 +17069,14 @@
                             }
                           },
                           "title": "Payment Method"
+                        },
+                        "link_id": {
+                          "description": "Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
                         },
                         "metadata": {
                           "description": "Set of [key-value pairs](#section/Metadata) that you can attach\nto an object. This can be useful for storing additional\ninformation about the object in a structured format.\nAll keys can be unset by posting `null` value to `metadata`.\n",
@@ -18080,6 +18106,14 @@
                               }
                             },
                             "title": "Payment Method"
+                          },
+                          "link_id": {
+                            "description": "Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "metadata": {
                             "description": "Set of [key-value pairs](#section/Metadata) that you can attach\nto an object. This can be useful for storing additional\ninformation about the object in a structured format.\nAll keys can be unset by posting `null` value to `metadata`.\n",
@@ -22094,6 +22128,16 @@
             "example": "SBmX1MrZ77Mwq3"
           },
           {
+            "name": "link_id",
+            "in": "query",
+            "description": "Show only payments from a given [Link](#tag/Links): payments created by its checkout and charges of subscriptions created through it.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "LKLj0JV8xzdMoRk549"
+          },
+          {
             "name": "gateway_id",
             "in": "query",
             "required": false,
@@ -22630,6 +22674,14 @@
                               "string"
                             ],
                             "example": "SS167GrPwXyd90qQoK"
+                          },
+                          "link_id": {
+                            "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "payment_method": {
                             "description": "This object represents a payment method of your account.",
@@ -23462,27 +23514,27 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request GET \\\n  --url 'https://api.debi.pro/v1/payments?customer_id=SOME_STRING_VALUE&subscription_id=SOME_STRING_VALUE&gateway_id=SOME_STRING_VALUE&month=SOME_STRING_VALUE&status=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&has_many_submissions_count=SOME_BOOLEAN_VALUE&amount=SOME_OBJECT_VALUE&charge_date=SOME_OBJECT_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer sk_live_...'"
+            "source": "curl --request GET \\\n  --url 'https://api.debi.pro/v1/payments?customer_id=SOME_STRING_VALUE&subscription_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&gateway_id=SOME_STRING_VALUE&month=SOME_STRING_VALUE&status=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&has_many_submissions_count=SOME_BOOLEAN_VALUE&amount=SOME_OBJECT_VALUE&charge_date=SOME_OBJECT_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer sk_live_...'"
           },
           {
             "lang": "Node + Request",
-            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://api.debi.pro/v1/payments',\n  qs: {\n    customer_id: 'SOME_STRING_VALUE',\n    subscription_id: 'SOME_STRING_VALUE',\n    gateway_id: 'SOME_STRING_VALUE',\n    month: 'SOME_STRING_VALUE',\n    status: 'SOME_STRING_VALUE',\n    statuses: 'SOME_ARRAY_VALUE',\n    has_many_submissions_count: 'SOME_BOOLEAN_VALUE',\n    amount: 'SOME_OBJECT_VALUE',\n    charge_date: 'SOME_OBJECT_VALUE',\n    created_at: 'SOME_OBJECT_VALUE',\n    ending_before: 'SOME_STRING_VALUE',\n    limit: 'SOME_INTEGER_VALUE',\n    starting_after: 'SOME_STRING_VALUE'\n  },\n  headers: {Authorization: 'Bearer sk_live_...'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
+            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://api.debi.pro/v1/payments',\n  qs: {\n    customer_id: 'SOME_STRING_VALUE',\n    subscription_id: 'SOME_STRING_VALUE',\n    link_id: 'SOME_STRING_VALUE',\n    gateway_id: 'SOME_STRING_VALUE',\n    month: 'SOME_STRING_VALUE',\n    status: 'SOME_STRING_VALUE',\n    statuses: 'SOME_ARRAY_VALUE',\n    has_many_submissions_count: 'SOME_BOOLEAN_VALUE',\n    amount: 'SOME_OBJECT_VALUE',\n    charge_date: 'SOME_OBJECT_VALUE',\n    created_at: 'SOME_OBJECT_VALUE',\n    ending_before: 'SOME_STRING_VALUE',\n    limit: 'SOME_INTEGER_VALUE',\n    starting_after: 'SOME_STRING_VALUE'\n  },\n  headers: {Authorization: 'Bearer sk_live_...'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
           },
           {
             "lang": "Php + Http1",
-            "source": "<?php\n\n$request = new HttpRequest();\n$request->setUrl('https://api.debi.pro/v1/payments');\n$request->setMethod(HTTP_METH_GET);\n\n$request->setQueryData([\n  'customer_id' => 'SOME_STRING_VALUE',\n  'subscription_id' => 'SOME_STRING_VALUE',\n  'gateway_id' => 'SOME_STRING_VALUE',\n  'month' => 'SOME_STRING_VALUE',\n  'status' => 'SOME_STRING_VALUE',\n  'statuses' => 'SOME_ARRAY_VALUE',\n  'has_many_submissions_count' => 'SOME_BOOLEAN_VALUE',\n  'amount' => 'SOME_OBJECT_VALUE',\n  'charge_date' => 'SOME_OBJECT_VALUE',\n  'created_at' => 'SOME_OBJECT_VALUE',\n  'ending_before' => 'SOME_STRING_VALUE',\n  'limit' => 'SOME_INTEGER_VALUE',\n  'starting_after' => 'SOME_STRING_VALUE'\n]);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer sk_live_...'\n]);\n\ntry {\n  $response = $request->send();\n\n  echo $response->getBody();\n} catch (HttpException $ex) {\n  echo $ex;\n}"
+            "source": "<?php\n\n$request = new HttpRequest();\n$request->setUrl('https://api.debi.pro/v1/payments');\n$request->setMethod(HTTP_METH_GET);\n\n$request->setQueryData([\n  'customer_id' => 'SOME_STRING_VALUE',\n  'subscription_id' => 'SOME_STRING_VALUE',\n  'link_id' => 'SOME_STRING_VALUE',\n  'gateway_id' => 'SOME_STRING_VALUE',\n  'month' => 'SOME_STRING_VALUE',\n  'status' => 'SOME_STRING_VALUE',\n  'statuses' => 'SOME_ARRAY_VALUE',\n  'has_many_submissions_count' => 'SOME_BOOLEAN_VALUE',\n  'amount' => 'SOME_OBJECT_VALUE',\n  'charge_date' => 'SOME_OBJECT_VALUE',\n  'created_at' => 'SOME_OBJECT_VALUE',\n  'ending_before' => 'SOME_STRING_VALUE',\n  'limit' => 'SOME_INTEGER_VALUE',\n  'starting_after' => 'SOME_STRING_VALUE'\n]);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer sk_live_...'\n]);\n\ntry {\n  $response = $request->send();\n\n  echo $response->getBody();\n} catch (HttpException $ex) {\n  echo $ex;\n}"
           },
           {
             "lang": "Python + Requests",
-            "source": "import requests\n\nurl = \"https://api.debi.pro/v1/payments\"\n\nquerystring = {\"customer_id\":\"SOME_STRING_VALUE\",\"subscription_id\":\"SOME_STRING_VALUE\",\"gateway_id\":\"SOME_STRING_VALUE\",\"month\":\"SOME_STRING_VALUE\",\"status\":\"SOME_STRING_VALUE\",\"statuses\":\"SOME_ARRAY_VALUE\",\"has_many_submissions_count\":\"SOME_BOOLEAN_VALUE\",\"amount\":\"SOME_OBJECT_VALUE\",\"charge_date\":\"SOME_OBJECT_VALUE\",\"created_at\":\"SOME_OBJECT_VALUE\",\"ending_before\":\"SOME_STRING_VALUE\",\"limit\":\"SOME_INTEGER_VALUE\",\"starting_after\":\"SOME_STRING_VALUE\"}\n\nheaders = {\"Authorization\": \"Bearer sk_live_...\"}\n\nresponse = requests.request(\"GET\", url, headers=headers, params=querystring)\n\nprint(response.text)"
+            "source": "import requests\n\nurl = \"https://api.debi.pro/v1/payments\"\n\nquerystring = {\"customer_id\":\"SOME_STRING_VALUE\",\"subscription_id\":\"SOME_STRING_VALUE\",\"link_id\":\"SOME_STRING_VALUE\",\"gateway_id\":\"SOME_STRING_VALUE\",\"month\":\"SOME_STRING_VALUE\",\"status\":\"SOME_STRING_VALUE\",\"statuses\":\"SOME_ARRAY_VALUE\",\"has_many_submissions_count\":\"SOME_BOOLEAN_VALUE\",\"amount\":\"SOME_OBJECT_VALUE\",\"charge_date\":\"SOME_OBJECT_VALUE\",\"created_at\":\"SOME_OBJECT_VALUE\",\"ending_before\":\"SOME_STRING_VALUE\",\"limit\":\"SOME_INTEGER_VALUE\",\"starting_after\":\"SOME_STRING_VALUE\"}\n\nheaders = {\"Authorization\": \"Bearer sk_live_...\"}\n\nresponse = requests.request(\"GET\", url, headers=headers, params=querystring)\n\nprint(response.text)"
           },
           {
             "lang": "Java + Unirest",
-            "source": "HttpResponse<String> response = Unirest.get(\"https://api.debi.pro/v1/payments?customer_id=SOME_STRING_VALUE&subscription_id=SOME_STRING_VALUE&gateway_id=SOME_STRING_VALUE&month=SOME_STRING_VALUE&status=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&has_many_submissions_count=SOME_BOOLEAN_VALUE&amount=SOME_OBJECT_VALUE&charge_date=SOME_OBJECT_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n  .header(\"Authorization\", \"Bearer sk_live_...\")\n  .asString();"
+            "source": "HttpResponse<String> response = Unirest.get(\"https://api.debi.pro/v1/payments?customer_id=SOME_STRING_VALUE&subscription_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&gateway_id=SOME_STRING_VALUE&month=SOME_STRING_VALUE&status=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&has_many_submissions_count=SOME_BOOLEAN_VALUE&amount=SOME_OBJECT_VALUE&charge_date=SOME_OBJECT_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n  .header(\"Authorization\", \"Bearer sk_live_...\")\n  .asString();"
           },
           {
             "lang": "Ruby + Native",
-            "source": "require 'uri'\nrequire 'net/http'\nrequire 'openssl'\n\nurl = URI(\"https://api.debi.pro/v1/payments?customer_id=SOME_STRING_VALUE&subscription_id=SOME_STRING_VALUE&gateway_id=SOME_STRING_VALUE&month=SOME_STRING_VALUE&status=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&has_many_submissions_count=SOME_BOOLEAN_VALUE&amount=SOME_OBJECT_VALUE&charge_date=SOME_OBJECT_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n\nhttp = Net::HTTP.new(url.host, url.port)\nhttp.use_ssl = true\nhttp.verify_mode = OpenSSL::SSL::VERIFY_NONE\n\nrequest = Net::HTTP::Get.new(url)\nrequest[\"Authorization\"] = 'Bearer sk_live_...'\n\nresponse = http.request(request)\nputs response.read_body"
+            "source": "require 'uri'\nrequire 'net/http'\nrequire 'openssl'\n\nurl = URI(\"https://api.debi.pro/v1/payments?customer_id=SOME_STRING_VALUE&subscription_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&gateway_id=SOME_STRING_VALUE&month=SOME_STRING_VALUE&status=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&has_many_submissions_count=SOME_BOOLEAN_VALUE&amount=SOME_OBJECT_VALUE&charge_date=SOME_OBJECT_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n\nhttp = Net::HTTP.new(url.host, url.port)\nhttp.use_ssl = true\nhttp.verify_mode = OpenSSL::SSL::VERIFY_NONE\n\nrequest = Net::HTTP::Get.new(url)\nrequest[\"Authorization\"] = 'Bearer sk_live_...'\n\nresponse = http.request(request)\nputs response.read_body"
           },
           {
             "lang": "Debi CLI",
@@ -23949,6 +24001,14 @@
                             "string"
                           ],
                           "example": "SS167GrPwXyd90qQoK"
+                        },
+                        "link_id": {
+                          "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
                         },
                         "payment_method": {
                           "description": "This object represents a payment method of your account.",
@@ -25099,6 +25159,14 @@
                             "string"
                           ],
                           "example": "SS167GrPwXyd90qQoK"
+                        },
+                        "link_id": {
+                          "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
                         },
                         "payment_method": {
                           "description": "This object represents a payment method of your account.",
@@ -26330,6 +26398,14 @@
                             "string"
                           ],
                           "example": "SS167GrPwXyd90qQoK"
+                        },
+                        "link_id": {
+                          "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
                         },
                         "payment_method": {
                           "description": "This object represents a payment method of your account.",
@@ -28314,6 +28390,14 @@
                               "string"
                             ],
                             "example": "SS167GrPwXyd90qQoK"
+                          },
+                          "link_id": {
+                            "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "payment_method": {
                             "description": "This object represents a payment method of your account.",
@@ -31400,6 +31484,16 @@
             }
           },
           {
+            "name": "link_id",
+            "in": "query",
+            "description": "Show only subscriptions created through a given [Link](#tag/Links).",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "LKLj0JV8xzdMoRk549"
+          },
+          {
             "name": "statuses",
             "in": "query",
             "required": false,
@@ -32506,27 +32600,27 @@
         "x-codeSamples": [
           {
             "lang": "Shell + Curl",
-            "source": "curl --request GET \\\n  --url 'https://api.debi.pro/v1/subscriptions?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&amount=SOME_OBJECT_VALUE&description=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer sk_live_...'"
+            "source": "curl --request GET \\\n  --url 'https://api.debi.pro/v1/subscriptions?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&amount=SOME_OBJECT_VALUE&description=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE' \\\n  --header 'Authorization: Bearer sk_live_...'"
           },
           {
             "lang": "Node + Request",
-            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://api.debi.pro/v1/subscriptions',\n  qs: {\n    all: 'SOME_BOOLEAN_VALUE',\n    customer_id: 'SOME_STRING_VALUE',\n    statuses: 'SOME_ARRAY_VALUE',\n    amount: 'SOME_OBJECT_VALUE',\n    description: 'SOME_STRING_VALUE',\n    created_at: 'SOME_OBJECT_VALUE',\n    ending_before: 'SOME_STRING_VALUE',\n    limit: 'SOME_INTEGER_VALUE',\n    starting_after: 'SOME_STRING_VALUE'\n  },\n  headers: {Authorization: 'Bearer sk_live_...'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
+            "source": "const request = require('request');\n\nconst options = {\n  method: 'GET',\n  url: 'https://api.debi.pro/v1/subscriptions',\n  qs: {\n    all: 'SOME_BOOLEAN_VALUE',\n    customer_id: 'SOME_STRING_VALUE',\n    link_id: 'SOME_STRING_VALUE',\n    statuses: 'SOME_ARRAY_VALUE',\n    amount: 'SOME_OBJECT_VALUE',\n    description: 'SOME_STRING_VALUE',\n    created_at: 'SOME_OBJECT_VALUE',\n    ending_before: 'SOME_STRING_VALUE',\n    limit: 'SOME_INTEGER_VALUE',\n    starting_after: 'SOME_STRING_VALUE'\n  },\n  headers: {Authorization: 'Bearer sk_live_...'}\n};\n\nrequest(options, function (error, response, body) {\n  if (error) throw new Error(error);\n\n  console.log(body);\n});\n"
           },
           {
             "lang": "Php + Http1",
-            "source": "<?php\n\n$request = new HttpRequest();\n$request->setUrl('https://api.debi.pro/v1/subscriptions');\n$request->setMethod(HTTP_METH_GET);\n\n$request->setQueryData([\n  'all' => 'SOME_BOOLEAN_VALUE',\n  'customer_id' => 'SOME_STRING_VALUE',\n  'statuses' => 'SOME_ARRAY_VALUE',\n  'amount' => 'SOME_OBJECT_VALUE',\n  'description' => 'SOME_STRING_VALUE',\n  'created_at' => 'SOME_OBJECT_VALUE',\n  'ending_before' => 'SOME_STRING_VALUE',\n  'limit' => 'SOME_INTEGER_VALUE',\n  'starting_after' => 'SOME_STRING_VALUE'\n]);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer sk_live_...'\n]);\n\ntry {\n  $response = $request->send();\n\n  echo $response->getBody();\n} catch (HttpException $ex) {\n  echo $ex;\n}"
+            "source": "<?php\n\n$request = new HttpRequest();\n$request->setUrl('https://api.debi.pro/v1/subscriptions');\n$request->setMethod(HTTP_METH_GET);\n\n$request->setQueryData([\n  'all' => 'SOME_BOOLEAN_VALUE',\n  'customer_id' => 'SOME_STRING_VALUE',\n  'link_id' => 'SOME_STRING_VALUE',\n  'statuses' => 'SOME_ARRAY_VALUE',\n  'amount' => 'SOME_OBJECT_VALUE',\n  'description' => 'SOME_STRING_VALUE',\n  'created_at' => 'SOME_OBJECT_VALUE',\n  'ending_before' => 'SOME_STRING_VALUE',\n  'limit' => 'SOME_INTEGER_VALUE',\n  'starting_after' => 'SOME_STRING_VALUE'\n]);\n\n$request->setHeaders([\n  'Authorization' => 'Bearer sk_live_...'\n]);\n\ntry {\n  $response = $request->send();\n\n  echo $response->getBody();\n} catch (HttpException $ex) {\n  echo $ex;\n}"
           },
           {
             "lang": "Python + Requests",
-            "source": "import requests\n\nurl = \"https://api.debi.pro/v1/subscriptions\"\n\nquerystring = {\"all\":\"SOME_BOOLEAN_VALUE\",\"customer_id\":\"SOME_STRING_VALUE\",\"statuses\":\"SOME_ARRAY_VALUE\",\"amount\":\"SOME_OBJECT_VALUE\",\"description\":\"SOME_STRING_VALUE\",\"created_at\":\"SOME_OBJECT_VALUE\",\"ending_before\":\"SOME_STRING_VALUE\",\"limit\":\"SOME_INTEGER_VALUE\",\"starting_after\":\"SOME_STRING_VALUE\"}\n\nheaders = {\"Authorization\": \"Bearer sk_live_...\"}\n\nresponse = requests.request(\"GET\", url, headers=headers, params=querystring)\n\nprint(response.text)"
+            "source": "import requests\n\nurl = \"https://api.debi.pro/v1/subscriptions\"\n\nquerystring = {\"all\":\"SOME_BOOLEAN_VALUE\",\"customer_id\":\"SOME_STRING_VALUE\",\"link_id\":\"SOME_STRING_VALUE\",\"statuses\":\"SOME_ARRAY_VALUE\",\"amount\":\"SOME_OBJECT_VALUE\",\"description\":\"SOME_STRING_VALUE\",\"created_at\":\"SOME_OBJECT_VALUE\",\"ending_before\":\"SOME_STRING_VALUE\",\"limit\":\"SOME_INTEGER_VALUE\",\"starting_after\":\"SOME_STRING_VALUE\"}\n\nheaders = {\"Authorization\": \"Bearer sk_live_...\"}\n\nresponse = requests.request(\"GET\", url, headers=headers, params=querystring)\n\nprint(response.text)"
           },
           {
             "lang": "Java + Unirest",
-            "source": "HttpResponse<String> response = Unirest.get(\"https://api.debi.pro/v1/subscriptions?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&amount=SOME_OBJECT_VALUE&description=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n  .header(\"Authorization\", \"Bearer sk_live_...\")\n  .asString();"
+            "source": "HttpResponse<String> response = Unirest.get(\"https://api.debi.pro/v1/subscriptions?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&amount=SOME_OBJECT_VALUE&description=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n  .header(\"Authorization\", \"Bearer sk_live_...\")\n  .asString();"
           },
           {
             "lang": "Ruby + Native",
-            "source": "require 'uri'\nrequire 'net/http'\nrequire 'openssl'\n\nurl = URI(\"https://api.debi.pro/v1/subscriptions?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&amount=SOME_OBJECT_VALUE&description=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n\nhttp = Net::HTTP.new(url.host, url.port)\nhttp.use_ssl = true\nhttp.verify_mode = OpenSSL::SSL::VERIFY_NONE\n\nrequest = Net::HTTP::Get.new(url)\nrequest[\"Authorization\"] = 'Bearer sk_live_...'\n\nresponse = http.request(request)\nputs response.read_body"
+            "source": "require 'uri'\nrequire 'net/http'\nrequire 'openssl'\n\nurl = URI(\"https://api.debi.pro/v1/subscriptions?all=SOME_BOOLEAN_VALUE&customer_id=SOME_STRING_VALUE&link_id=SOME_STRING_VALUE&statuses=SOME_ARRAY_VALUE&amount=SOME_OBJECT_VALUE&description=SOME_STRING_VALUE&created_at=SOME_OBJECT_VALUE&ending_before=SOME_STRING_VALUE&limit=SOME_INTEGER_VALUE&starting_after=SOME_STRING_VALUE\")\n\nhttp = Net::HTTP.new(url.host, url.port)\nhttp.use_ssl = true\nhttp.verify_mode = OpenSSL::SSL::VERIFY_NONE\n\nrequest = Net::HTTP::Get.new(url)\nrequest[\"Authorization\"] = 'Bearer sk_live_...'\n\nresponse = http.request(request)\nputs response.read_body"
           },
           {
             "lang": "Debi CLI",
@@ -44026,6 +44120,14 @@
             },
             "title": "Payment Method"
           },
+          "link_id": {
+            "description": "Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
+          },
           "metadata": {
             "description": "Set of [key-value pairs](#section/Metadata) that you can attach\nto an object. This can be useful for storing additional\ninformation about the object in a structured format.\nAll keys can be unset by posting `null` value to `metadata`.\n",
             "type": [
@@ -44557,6 +44659,14 @@
               "string"
             ],
             "example": "SS167GrPwXyd90qQoK"
+          },
+          "link_id": {
+            "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
           },
           "payment_method": {
             "description": "This object represents a payment method of your account.",
@@ -49217,6 +49327,14 @@
             },
             "title": "Payment Method"
           },
+          "link_id": {
+            "description": "Identifier of the [Link](#tag/Links) whose checkout created this mandate. `null` for mandates created directly via the API or the dashboard.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
+          },
           "metadata": {
             "description": "Set of [key-value pairs](#section/Metadata) that you can attach\nto an object. This can be useful for storing additional\ninformation about the object in a structured format.\nAll keys can be unset by posting `null` value to `metadata`.\n",
             "type": [
@@ -49628,6 +49746,14 @@
               "string"
             ],
             "example": "SS167GrPwXyd90qQoK"
+          },
+          "link_id": {
+            "description": "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
           },
           "payment_method": {
             "description": "This object represents a payment method of your account.",

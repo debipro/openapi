@@ -14021,6 +14021,16 @@
             "example": "CS9PL8eeo8aB"
           },
           {
+            "name": "link_id",
+            "in": "query",
+            "description": "Mostrar solo las adhesiones creadas a través de un [Link](#tag/Links) determinado.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "LKLj0JV8xzdMoRk549"
+          },
+          {
             "name": "created_at",
             "in": "query",
             "description": "Un filtro en la lista, basado en el campo `created_at` del objeto. El valor puede ser un Unix Timestamp, o puede ser un diccionario con varias opciones de consulta diferentes.",
@@ -14786,6 +14796,14 @@
                               }
                             },
                             "title": "Método de pago"
+                          },
+                          "link_id": {
+                            "description": "Identificador del [Link](#tag/Links) cuyo checkout creó esta adhesión. `null` para adhesiones creadas directamente por la API o el dashboard.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "metadata": {
                             "description": "Conjunto de [pares clave/valor](#section/Metadata) que puede adjuntar\na un objeto. Esto puede ser útil para almacenar información\nsobre el objeto en un formato estructurado.\nTodas las claves se pueden borrar publicando un valor `nulo` en `metadatos`.\n",
@@ -15769,6 +15787,14 @@
                           },
                           "title": "Método de pago"
                         },
+                        "link_id": {
+                          "description": "Identificador del [Link](#tag/Links) cuyo checkout creó esta adhesión. `null` para adhesiones creadas directamente por la API o el dashboard.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
+                        },
                         "metadata": {
                           "description": "Conjunto de [pares clave/valor](#section/Metadata) que puede adjuntar\na un objeto. Esto puede ser útil para almacenar información\nsobre el objeto en un formato estructurado.\nTodas las claves se pueden borrar publicando un valor `nulo` en `metadatos`.\n",
                           "type": [
@@ -16704,6 +16730,14 @@
                               }
                             },
                             "title": "Método de pago"
+                          },
+                          "link_id": {
+                            "description": "Identificador del [Link](#tag/Links) cuyo checkout creó esta adhesión. `null` para adhesiones creadas directamente por la API o el dashboard.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "metadata": {
                             "description": "Conjunto de [pares clave/valor](#section/Metadata) que puede adjuntar\na un objeto. Esto puede ser útil para almacenar información\nsobre el objeto en un formato estructurado.\nTodas las claves se pueden borrar publicando un valor `nulo` en `metadatos`.\n",
@@ -20475,6 +20509,16 @@
             "example": "SBmX1MrZ77Mwq3"
           },
           {
+            "name": "link_id",
+            "in": "query",
+            "description": "Mostrar solo los pagos de un [Link](#tag/Links) determinado: pagos creados por su checkout y cobros de suscripciones creadas a través de él.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "LKLj0JV8xzdMoRk549"
+          },
+          {
             "name": "gateway_id",
             "in": "query",
             "required": false,
@@ -21011,6 +21055,14 @@
                               "string"
                             ],
                             "example": "SS167GrPwXyd90qQoK"
+                          },
+                          "link_id": {
+                            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "payment_method": {
                             "description": "Este objeto representa un Método de Pago de su cuenta.",
@@ -22300,6 +22352,14 @@
                           ],
                           "example": "SS167GrPwXyd90qQoK"
                         },
+                        "link_id": {
+                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
+                        },
                         "payment_method": {
                           "description": "Este objeto representa un Método de Pago de su cuenta.",
                           "type": "object",
@@ -23418,6 +23478,14 @@
                             "string"
                           ],
                           "example": "SS167GrPwXyd90qQoK"
+                        },
+                        "link_id": {
+                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
                         },
                         "payment_method": {
                           "description": "Este objeto representa un Método de Pago de su cuenta.",
@@ -24618,6 +24686,14 @@
                             "string"
                           ],
                           "example": "SS167GrPwXyd90qQoK"
+                        },
+                        "link_id": {
+                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                          "type": [
+                            "null",
+                            "string"
+                          ],
+                          "example": "LKLj0JV8xzdMoRk549"
                         },
                         "payment_method": {
                           "description": "Este objeto representa un Método de Pago de su cuenta.",
@@ -26369,6 +26445,14 @@
                               "string"
                             ],
                             "example": "SS167GrPwXyd90qQoK"
+                          },
+                          "link_id": {
+                            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                            "type": [
+                              "null",
+                              "string"
+                            ],
+                            "example": "LKLj0JV8xzdMoRk549"
                           },
                           "payment_method": {
                             "description": "Este objeto representa un Método de Pago de su cuenta.",
@@ -29267,6 +29351,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "name": "link_id",
+            "in": "query",
+            "description": "Mostrar solo las suscripciones creadas a través de un [Link](#tag/Links) determinado.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "example": "LKLj0JV8xzdMoRk549"
           },
           {
             "name": "statuses",
@@ -41435,6 +41529,14 @@
             },
             "title": "Método de pago"
           },
+          "link_id": {
+            "description": "Identificador del [Link](#tag/Links) cuyo checkout creó esta adhesión. `null` para adhesiones creadas directamente por la API o el dashboard.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
+          },
           "metadata": {
             "description": "Conjunto de [pares clave/valor](#section/Metadata) que puede adjuntar\na un objeto. Esto puede ser útil para almacenar información\nsobre el objeto en un formato estructurado.\nTodas las claves se pueden borrar publicando un valor `nulo` en `metadatos`.\n",
             "type": [
@@ -41966,6 +42068,14 @@
               "string"
             ],
             "example": "SS167GrPwXyd90qQoK"
+          },
+          "link_id": {
+            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
           },
           "payment_method": {
             "description": "Este objeto representa un Método de Pago de su cuenta.",
@@ -46626,6 +46736,14 @@
             },
             "title": "Método de pago"
           },
+          "link_id": {
+            "description": "Identificador del [Link](#tag/Links) cuyo checkout creó esta adhesión. `null` para adhesiones creadas directamente por la API o el dashboard.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
+          },
           "metadata": {
             "description": "Conjunto de [pares clave/valor](#section/Metadata) que puede adjuntar\na un objeto. Esto puede ser útil para almacenar información\nsobre el objeto en un formato estructurado.\nTodas las claves se pueden borrar publicando un valor `nulo` en `metadatos`.\n",
             "type": [
@@ -47037,6 +47155,14 @@
               "string"
             ],
             "example": "SS167GrPwXyd90qQoK"
+          },
+          "link_id": {
+            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+            "type": [
+              "null",
+              "string"
+            ],
+            "example": "LKLj0JV8xzdMoRk549"
           },
           "payment_method": {
             "description": "Este objeto representa un Método de Pago de su cuenta.",
