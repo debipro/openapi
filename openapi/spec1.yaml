@@ -15754,22 +15754,6 @@ paths:
                           - 'null'
                           - string
                         example: luhn
-                      issuer:
-                        type:
-                          - 'null'
-                          - string
-                      funding:
-                        type:
-                          - 'null'
-                          - string
-                      country:
-                        type:
-                          - 'null'
-                          - string
-                      name:
-                        type:
-                          - 'null'
-                          - string
                     title: Credit Card BIN
         '401':
           description: Unauthorized
@@ -32251,22 +32235,6 @@ components:
             - 'null'
             - string
           example: luhn
-        issuer:
-          type:
-            - 'null'
-            - string
-        funding:
-          type:
-            - 'null'
-            - string
-        country:
-          type:
-            - 'null'
-            - string
-        name:
-          type:
-            - 'null'
-            - string
       additionalProperties: false
       title: Credit Card BIN
     amount:
@@ -34750,22 +34718,6 @@ components:
             - 'null'
             - string
           example: luhn
-        issuer:
-          type:
-            - 'null'
-            - string
-        funding:
-          type:
-            - 'null'
-            - string
-        country:
-          type:
-            - 'null'
-            - string
-        name:
-          type:
-            - 'null'
-            - string
       additionalProperties: false
       title: Credit Card BIN
     customer:

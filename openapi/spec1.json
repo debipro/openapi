@@ -20407,30 +20407,6 @@
                             "string"
                           ],
                           "example": "luhn"
-                        },
-                        "issuer": {
-                          "type": [
-                            "null",
-                            "string"
-                          ]
-                        },
-                        "funding": {
-                          "type": [
-                            "null",
-                            "string"
-                          ]
-                        },
-                        "country": {
-                          "type": [
-                            "null",
-                            "string"
-                          ]
-                        },
-                        "name": {
-                          "type": [
-                            "null",
-                            "string"
-                          ]
                         }
                       },
                       "title": "Credit Card BIN"
@@ -41525,30 +41501,6 @@
               "string"
             ],
             "example": "luhn"
-          },
-          "issuer": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "funding": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "country": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ]
           }
         },
         "additionalProperties": false,
@@ -44708,30 +44660,6 @@
               "string"
             ],
             "example": "luhn"
-          },
-          "issuer": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "funding": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "country": {
-            "type": [
-              "null",
-              "string"
-            ]
-          },
-          "name": {
-            "type": [
-              "null",
-              "string"
-            ]
           }
         },
         "additionalProperties": false,
