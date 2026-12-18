@@ -21399,7 +21399,7 @@ paths:
                             - string
                           example: SS167GrPwXyd90qQoK
                         link_id:
-                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                           type:
                             - 'null'
                             - string
@@ -22548,7 +22548,7 @@ paths:
                           - string
                         example: SS167GrPwXyd90qQoK
                       link_id:
-                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                         type:
                           - 'null'
                           - string
@@ -23550,7 +23550,7 @@ paths:
                           - string
                         example: SS167GrPwXyd90qQoK
                       link_id:
-                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                         type:
                           - 'null'
                           - string
@@ -24586,7 +24586,7 @@ paths:
                           - string
                         example: SS167GrPwXyd90qQoK
                       link_id:
-                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                        description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                         type:
                           - 'null'
                           - string
@@ -26577,7 +26577,7 @@ paths:
                             - string
                           example: SS167GrPwXyd90qQoK
                         link_id:
-                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+                          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
                           type:
                             - 'null'
                             - string
@@ -40627,7 +40627,7 @@ components:
             - string
           example: SS167GrPwXyd90qQoK
         link_id:
-          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
           type:
             - 'null'
             - string
@@ -44601,7 +44601,7 @@ components:
             - string
           example: SS167GrPwXyd90qQoK
         link_id:
-          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard. For the first charge of a subscription created through a link, the `payment.created` event may carry `null`; retrieving the payment returns the value."
+          description: "Identifier of the [Link](#tag/Links) this payment came from: the link whose checkout created it, or, for subscription charges, the link of the subscription (same value as the subscription's `link_id`). `null` for payments created directly via the API or the dashboard."
           type:
             - 'null'
             - string

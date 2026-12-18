@@ -22681,7 +22681,7 @@
                             "example": "SS167GrPwXyd90qQoK"
                           },
                           "link_id": {
-                            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
                             "type": [
                               "null",
                               "string"
@@ -24008,7 +24008,7 @@
                           "example": "SS167GrPwXyd90qQoK"
                         },
                         "link_id": {
-                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
                           "type": [
                             "null",
                             "string"
@@ -25166,7 +25166,7 @@
                           "example": "SS167GrPwXyd90qQoK"
                         },
                         "link_id": {
-                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
                           "type": [
                             "null",
                             "string"
@@ -26405,7 +26405,7 @@
                           "example": "SS167GrPwXyd90qQoK"
                         },
                         "link_id": {
-                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                          "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
                           "type": [
                             "null",
                             "string"
@@ -28397,7 +28397,7 @@
                             "example": "SS167GrPwXyd90qQoK"
                           },
                           "link_id": {
-                            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+                            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
                             "type": [
                               "null",
                               "string"
@@ -44666,7 +44666,7 @@
             "example": "SS167GrPwXyd90qQoK"
           },
           "link_id": {
-            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
             "type": [
               "null",
               "string"
@@ -49753,7 +49753,7 @@
             "example": "SS167GrPwXyd90qQoK"
           },
           "link_id": {
-            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard. Para el primer cobro de una suscripción creada desde un link, el evento `payment.created` puede traer `null`; al consultar el pago se obtiene el valor.",
+            "description": "Identificador del [Link](#tag/Links) del que proviene este pago: el link cuyo checkout lo creó o, para cobros de una suscripción, el link de la suscripción (mismo valor que el `link_id` de la suscripción). `null` para pagos creados directamente por la API o el dashboard.",
             "type": [
               "null",
               "string"
